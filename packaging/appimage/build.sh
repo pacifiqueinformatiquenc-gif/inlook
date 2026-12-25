@@ -80,10 +80,10 @@ echo "built $tarball"
 #   launcher entry of their own ("Hyperbox (1)"): the app writes its own, with the app ID that D-Bus
 #   activation needs (crates/app/src/appimage.rs).
 # - The others tell AppImage managers (AppManager) which version this is and where the next one is.
-repo=daedlock/hyperbox
+repo=pacifiqueinformatiquenc-gif/inlook
 sed -i "/^\[Desktop Entry\]\$/a \\
 X-AppImage-Integrate=false\\
-X-AppImage-Name=Hyperbox\\
+X-AppImage-Name=inlook\\
 X-AppImage-Version=$version\\
 X-AppImage-Arch=$arch\\
 X-AppImage-Homepage=https://github.com/$repo\\
@@ -93,7 +93,7 @@ X-AppImage-UpdateURL=https://github.com/$repo" \
 # These tools and Velopack do not meet: both put a whole AppImage at the same path, and Velopack
 # installs only a version newer than the one that runs.
 packaging/appimage/update-info.py \
-  "gh-releases-zsync|${repo/\//|}|latest|Hyperbox-*-linux-$arch.AppImage.zsync" \
+  "gh-releases-zsync|${repo/\//|}|latest|Inlook-*-linux-$arch.AppImage.zsync" \
   /opt/vpk/.store/vpk/*/vpk/*/vendor/appimagekit-runtime-"$arch"
 releases="$out/appimage"
 channel="linux-$arch"
@@ -102,9 +102,10 @@ if [ -n "${PREVIOUS_RELEASES:-}" ]; then
   vpk download github --repoUrl "$PREVIOUS_RELEASES" --channel "$channel" --outputDir "$releases" \
     || echo "no earlier release in $PREVIOUS_RELEASES: no delta package"
 fi
-vpk pack --yes --skip-updates --packId Hyperbox --packTitle Hyperbox --packVersion "$version" \
+vpk pack --yes --skip-updates --packId Hyperbox --packTitle inlook --packVersion "$version" \
   --channel "$channel" --packDir "$appdir" --mainExe hyperbox --outputDir "$releases"
 # Every file people download names its version (owner, 2026-12-05). vpk names the AppImage
 # without it, and no feed or package refers to that name.
-mv "$releases/Hyperbox-$channel.AppImage" "$releases/Hyperbox-$version-$channel.AppImage"
+mv "$releases/Hyperbox-$channel.AppImage" "$releases/Inlook-$version-$channel.AppImage"
+[ -f "$releases/Hyperbox-$channel.AppImage.zsync" ] && mv "$releases/Hyperbox-$channel.AppImage.zsync" "$releases/Inlook-$version-$channel.AppImage.zsync"
 echo "built $releases"
