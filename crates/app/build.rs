@@ -24,6 +24,7 @@ fn main() {
     }
 
     let qt = QtHeaders::query();
+    translations(&app_dir, Some(qt.bins.as_path()));
     // X11-only Qt installations need no Wayland development module.
     let wayland = qt
         .private("QtWaylandClient")
@@ -262,6 +263,7 @@ fn main() {
                 "src/tray.rs",
                 "src/wheel.rs",
                 "src/qml_dev.rs",
+                "src/i18n.rs",
             ])
             .cpp_file("cpp/instance.cpp")
             .cpp_file("cpp/quit.cpp")
@@ -272,6 +274,7 @@ fn main() {
             .cpp_file("cpp/qml_dev.cpp")
             .cpp_file("cpp/clipboard_file.cpp")
             .cpp_file("cpp/attachment_cache.cpp")
+            .cpp_file("cpp/i18n.cpp")
             .cc_builder(|cc| {
                 // Avoid a temporary assembly file for each generated QML source.
                 cc.flag_if_supported("-pipe");
@@ -301,6 +304,7 @@ fn main() {
 struct QtHeaders {
     headers: PathBuf,
     libs: PathBuf,
+    bins: PathBuf,
     version: String,
 }
 
@@ -319,14 +323,16 @@ impl QtHeaders {
             .as_deref()
             .map_or(vec!["qmake6", "qmake"], |q| vec![q]);
         for qmake in candidates {
-            if let (Some(headers), Some(libs), Some(version)) = (
+            if let (Some(headers), Some(libs), Some(bins), Some(version)) = (
                 query(qmake, "QT_INSTALL_HEADERS"),
                 query(qmake, "QT_INSTALL_LIBS"),
+                query(qmake, "QT_INSTALL_BINS"),
                 query(qmake, "QT_VERSION"),
             ) {
                 return Self {
                     headers: PathBuf::from(headers),
                     libs: PathBuf::from(libs),
+                    bins: PathBuf::from(bins),
                     version,
                 };
             }
@@ -345,6 +351,72 @@ impl QtHeaders {
             .join(format!("{module}.framework/Headers"))
             .join(&self.version)
     }
+}
+
+/// The translation packs (`crate::i18n`): each `i18n/hyperbox_<name>.ts` becomes
+/// `hyperbox_<name>.qm` with Qt's `lrelease`, and the .qm bytes are built into the binary.
+fn translations(app_dir: &std::path::Path, qt_bins: Option<&std::path::Path>) {
+    let dir = app_dir.join("i18n");
+    println!("cargo:rerun-if-changed={}", dir.display());
+    println!("cargo:rerun-if-env-changed=LRELEASE");
+    let output = PathBuf::from(std::env::var_os("OUT_DIR").expect("Cargo output directory"));
+    let mut sources: Vec<(String, PathBuf)> = std::fs::read_dir(&dir)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter_map(|entry| {
+            let file = entry.file_name().into_string().ok()?;
+            let name = file
+                .strip_prefix("hyperbox_")?
+                .strip_suffix(".ts")?
+                .to_owned();
+            let valid =
+                !name.is_empty() && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_');
+            valid.then(|| (name, entry.path()))
+        })
+        .collect();
+    sources.sort();
+    let lrelease = lrelease(qt_bins);
+    if lrelease.is_none() && !sources.is_empty() {
+        println!("cargo:warning=lrelease not found (set LRELEASE): this build has no translations");
+    }
+    let mut packs = String::new();
+    for (name, source) in sources {
+        let Some(lrelease) = &lrelease else { break };
+        let pack = output.join(format!("hyperbox_{name}.qm"));
+        // A draft translation (marked unfinished) never shows: English shows until it is done.
+        let made = Command::new(lrelease)
+            .args(["-silent", "-nounfinished", "-removeidentical"])
+            .arg(&source)
+            .arg("-qm")
+            .arg(&pack)
+            .status()
+            .is_ok_and(|status| status.success());
+        if made {
+            packs.push_str(&format!("    ({name:?}, include_bytes!({pack:?})),\n"));
+        } else {
+            println!("cargo:warning=lrelease could not make the {name} translation pack");
+        }
+    }
+    let list = format!("pub static PACKS: &[(&str, &[u8])] = &[\n{packs}];\n");
+    std::fs::write(output.join("translations.rs"), list).expect("write the translation list");
+}
+
+/// Qt's `lrelease`: `LRELEASE`, else the one beside this Qt's qmake, else the first on the path.
+fn lrelease(qt_bins: Option<&std::path::Path>) -> Option<PathBuf> {
+    let works = |tool: &std::path::Path| {
+        Command::new(tool)
+            .arg("-version")
+            .output()
+            .is_ok_and(|out| out.status.success())
+    };
+    let exe = std::env::consts::EXE_SUFFIX;
+    std::env::var_os("LRELEASE")
+        .map(PathBuf::from)
+        .into_iter()
+        .chain(qt_bins.map(|bins| bins.join(format!("lrelease{exe}"))))
+        .chain(["lrelease6", "lrelease-qt6", "lrelease"].map(PathBuf::from))
+        .find(|tool| works(tool))
 }
 
 /// Only the publishable CDN key is distributed in the desktop executable.

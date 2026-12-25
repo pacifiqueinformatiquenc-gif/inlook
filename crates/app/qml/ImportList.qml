@@ -21,9 +21,9 @@ ColumnLayout {
     function off(account) { return account.added || account.kind === "pop" }
     // What the account is: the other app's name for it and its kind, the provider, or why it is off.
     function detail(account) {
-        if (account.added) return qsTr("Already in Hyperbox")
+        if (account.added) return qsTr("Already in inlook")
         switch (account.kind) {
-        case "pop": return qsTr("POP: Hyperbox does not read POP")
+        case "pop": return qsTr("POP: inlook does not read POP")
         case "google": return qsTr("Gmail")
         case "microsoft": return qsTr("Outlook")
         }

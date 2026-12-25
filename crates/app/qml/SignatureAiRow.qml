@@ -85,8 +85,8 @@ SignatureSwap {
                                     + (row.view.seconds >= 2 ? "<font color=\"" + Theme.fgMuted + "\" style=\"font-weight:400\"> · " + qsTr("%n s", "", row.view.seconds) + "</font>" : "")
                 case "suggested": return qsTr("Suggested by AI")
                 case "changed": return qsTr("Changed by AI") + (row.view.asked ? "<font color=\"" + Theme.fgMuted + "\" style=\"font-weight:400\"> · “" + row.view.asked.replace(/</g, "&lt;") + "”</font>" : "")
-                case "start-found": return qsTr("Hyperbox started from the signature in %n of your sent messages.", "", row.view.count)
-                case "start-none": return qsTr("Hyperbox found no signature in your sent mail. It started from your name and company.")
+                case "start-found": return qsTr("inlook started from the signature in %n of your sent messages.", "", row.view.count)
+                case "start-none": return qsTr("inlook found no signature in your sent mail. It started from your name and company.")
                 }
                 return ""
             }

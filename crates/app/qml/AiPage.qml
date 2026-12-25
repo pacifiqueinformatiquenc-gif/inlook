@@ -4,7 +4,7 @@ import Hyperbox.Ui
 
 // Settings › AI (Hyperbox Screens, board Signatures, sections Settings and "Settings › AI: Advanced";
 // board SettingsAgents: AgentsOff, AgentsEmpty, AgentsList, AgentsListHover, AgentsPaused).
-// AI in Hyperbox (docs/adr/0024): "Use AI in Hyperbox", then the backend, its model and, under
+// AI in Hyperbox (docs/adr/0024): "Use AI in inlook", then the backend, its model and, under
 // "Advanced", the command that starts it; no backend on this computer: how
 // to install one. Then "Allow agents to connect", then the agents. Off with no agent:
 // what to know before turning it on. On with no agent: "No agents yet" and Connect an agent.
@@ -71,10 +71,10 @@ SettingsPage {
     // The line under the command: { tone: "" | ok | warning | danger, text }.
     readonly property var commandStatus: {
         const name = backend?.name ?? ""
-        if (commandTyped) return { tone: "", text: qsTr("Hyperbox checks this command when you leave the field.") }
+        if (commandTyped) return { tone: "", text: qsTr("inlook checks this command when you leave the field.") }
         if (!commandChecked) return { tone: "", text: qsTr("Checking…") }
         if (backend.problem === "unreadable")
-            return { tone: "danger", text: qsTr("Hyperbox could not read this command. Check its quotes.") }
+            return { tone: "danger", text: qsTr("inlook could not read this command. Check its quotes.") }
         if (backend.problem === "noProgram")
             return { tone: "danger", text: qsTr("There is no program %1. Correct the command, or clear the field.").arg(backend.program) }
         if (backend.state === "missing")
@@ -84,7 +84,7 @@ SettingsPage {
             return { tone: "danger", text: qsTr("This command does not answer as %1. Correct it, or clear the field.").arg(name) }
         const works = qsTr("%1 %2 works with this command.").arg(name).arg(backend.version)
         return { tone: "ok", text: /^[A-Za-z_][A-Za-z0-9_]*=/.test(command)
-            ? works + " " + qsTr("Hyperbox saves it as plain text in its settings file.") : works }
+            ? works + " " + qsTr("inlook saves it as plain text in its settings file.") : works }
     }
     readonly property alias useAiSwitch: useAiSwitch
 
@@ -118,7 +118,7 @@ SettingsPage {
     signal connectClicked()
 
     title: qsTr("AI")
-    lede: qsTr("AI in Hyperbox, and the AI agents that can use your mail and calendar.")
+    lede: qsTr("AI in inlook, and the AI agents that can use your mail and calendar.")
 
     AgentWords { id: words; columns: root.columns }
 
@@ -142,28 +142,28 @@ SettingsPage {
     function backendWords(backend) {
         if (noBackend) return qsTr("Choose the tool that you use.")
         if (commandFails)
-            return qsTr("Hyperbox cannot start %1 with your command. Correct it under Advanced.").arg(backend.name)
+            return qsTr("inlook cannot start %1 with your command. Correct it under Advanced.").arg(backend.name)
         if (backend?.state === "signedOut")
             return qsTr("%1 is not signed in. Sign in to it in a terminal: %2").arg(backend.name).arg(backend.signIn)
         if (backend?.state === "missing")
-            return qsTr("Hyperbox cannot find %1 on this computer. Install it, or set its command under Advanced.").arg(backend.name)
+            return qsTr("inlook cannot find %1 on this computer. Install it, or set its command under Advanced.").arg(backend.name)
         if (backend?.state === "unknown")
-            return qsTr("Hyperbox could not check the sign-in of %1. It checks again when you open this page.").arg(backend.name)
-        return qsTr("It uses your own sign-in. Hyperbox has no AI account of its own.")
+            return qsTr("inlook could not check the sign-in of %1. It checks again when you open this page.").arg(backend.name)
+        return qsTr("It uses your own sign-in. inlook has no AI account of its own.")
     }
 
     SettingGroup {
-        title: qsTr("AI in Hyperbox")
-        subtitle: qsTr("Hyperbox sends the AI tool only what a task needs. For a signature: your name, address, company and logo, and the signature from your sent mail. Never a message.")
+        title: qsTr("AI in inlook")
+        subtitle: qsTr("inlook sends the AI tool only what a task needs. For a signature: your name, address, company and logo, and the signature from your sent mail. Never a message.")
         SettingCard {
             SettingRow {
-                title: qsTr("Use AI in Hyperbox")
-                description: root.prefs.enabled ? qsTr("Hyperbox asks an AI tool on this computer when you ask for it.")
-                    : qsTr("Off: Hyperbox sends nothing to an AI tool.")
+                title: qsTr("Use AI in inlook")
+                description: root.prefs.enabled ? qsTr("inlook asks an AI tool on this computer when you ask for it.")
+                    : qsTr("Off: inlook sends nothing to an AI tool.")
                 Switch {
                     id: useAiSwitch
                     objectName: "useAiSwitch"
-                    text: qsTr("Use AI in Hyperbox")
+                    text: qsTr("Use AI in inlook")
                     hideLabel: true
                     checked: root.prefs.enabled
                     onToggled: {
@@ -177,7 +177,7 @@ SettingsPage {
                 objectName: "aiMissingRow"
                 visible: root.prefs.enabled && root.noBackend
                 title: qsTr("No AI tool on this computer")
-                description: qsTr("Install Claude Code, Codex or OpenCode and sign in to it. Hyperbox finds it on its own.")
+                description: qsTr("Install Claude Code, Codex or OpenCode and sign in to it. inlook finds it on its own.")
                 leadingSize: 15
                 leading: Icon {
                     anchors.centerIn: parent
@@ -281,7 +281,7 @@ SettingsPage {
         SettingRow {
             divider: false
             title: qsTr("Command")
-            description: qsTr("How Hyperbox starts %1, as you type it in a terminal: variables first, then the program. Leave it empty and Hyperbox finds %1 on its own.").arg(root.backend?.name ?? "")
+            description: qsTr("How inlook starts %1, as you type it in a terminal: variables first, then the program. Leave it empty and inlook finds %1 on its own.").arg(root.backend?.name ?? "")
             details: ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 8
@@ -344,8 +344,8 @@ SettingsPage {
         SettingCard {
             SettingRow {
                 title: qsTr("Allow agents to connect")
-                description: root.allowed ? qsTr("Agents use Hyperbox through MCP while Hyperbox runs, also in the background.")
-                    : qsTr("No agent can use Hyperbox. Agents use it through MCP.")
+                description: root.allowed ? qsTr("Agents use inlook through MCP while inlook runs, also in the background.")
+                    : qsTr("No agent can use inlook. Agents use it through MCP.")
                 Switch {
                     id: allowSwitch
                     objectName: "allowAgentsSwitch"
@@ -420,7 +420,7 @@ SettingsPage {
     // Off with no agent: before turning it on; on with no agent: how agents use Hyperbox.
     SettingGroup {
         visible: root.agents.length === 0
-        title: root.allowed ? qsTr("How agents use Hyperbox") : qsTr("Before you turn it on")
+        title: root.allowed ? qsTr("How agents use inlook") : qsTr("Before you turn it on")
         SettingCard {
             Fact {
                 icon: "eye"

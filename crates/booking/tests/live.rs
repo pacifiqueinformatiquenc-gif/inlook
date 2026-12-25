@@ -53,7 +53,7 @@ async fn a_throwaway_host_end_to_end() {
         anonymous
             .sign_up(&SignUp {
                 slug: slug.clone(),
-                name: "Hyperbox E2E".into(),
+                name: "inlook E2E".into(),
                 email: "e2e@example.com".into(),
                 timezone: "Europe/Berlin".into(),
                 locale: Some("en".into()),

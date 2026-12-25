@@ -111,7 +111,7 @@ fn a_server_with_no_encryption_must_be_checked() {
     assert_eq!(
         found["settings"]["imap"],
         json!({"host": "mail.example.net", "port": 993, "security": "tls"}),
-        "Hyperbox has no plain-text option: TLS on its standard port"
+        "inlook has no plain-text option: TLS on its standard port"
     );
     assert_eq!(
         found["settings"]["smtp"],

@@ -809,7 +809,7 @@ mod tests {
     #[test]
     fn a_panic_place_is_read_only_from_our_source() {
         let report =
-            "Hyperbox crash report\ntime: x\npanic: boom\nat: crates/app/src/service.rs:120:9\n";
+            "inlook crash report\ntime: x\npanic: boom\nat: crates/app/src/service.rs:120:9\n";
         assert_eq!(
             panic_place(report),
             SourcePlace::of("crates/app/src/service.rs", 120)

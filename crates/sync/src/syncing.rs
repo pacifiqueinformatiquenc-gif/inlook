@@ -332,7 +332,7 @@ impl Worker {
             self.emit(Event::ActionFailed {
                 account,
                 error: Error::Rejected(
-                    "Hyperbox could not apply your changes to a message that the server moved. \
+                    "inlook could not apply your changes to a message that the server moved. \
                      The message shows the server's state again after the next sync."
                         .into(),
                 ),

@@ -71,7 +71,7 @@ SettingsPage {
 
     SettingGroup {
         title: qsTr("Access")
-        subtitle: qsTr("Changes apply at once. Hyperbox asks you before anything goes to other people.")
+        subtitle: qsTr("Changes apply at once. inlook asks you before anything goes to other people.")
         AgentAccessTable {
             id: table
             Layout.fillWidth: true
@@ -85,7 +85,7 @@ SettingsPage {
     SettingGroup {
         visible: root.activity.length > 0
         title: qsTr("Recent activity")
-        subtitle: qsTr("Hyperbox keeps 30 days of what each agent did.")
+        subtitle: qsTr("inlook keeps 30 days of what each agent did.")
         SettingCard {
             objectName: "agentActivity"
             Repeater {
@@ -158,7 +158,7 @@ SettingsPage {
     Dialog {
         id: removeDialog
         title: qsTr("Remove %1?").arg(root.agent.name)
-        body: qsTr("%1 loses access to your mail and calendar at once. Hyperbox keeps its activity for 30 days. To use it again, connect it with a new command.").arg(root.agent.name)
+        body: qsTr("%1 loses access to your mail and calendar at once. inlook keeps its activity for 30 days. To use it again, connect it with a new command.").arg(root.agent.name)
         confirmText: qsTr("Remove agent")
         danger: true
         onAccepted: root.removeConfirmed()

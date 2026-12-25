@@ -410,7 +410,7 @@ mod tests {
             panic!("not a refusal");
         };
         assert_eq!(refusal_code(&m), Some("access_denied"));
-        assert_eq!(refusal_code("Hyperbox needs access to Gmail"), None);
+        assert_eq!(refusal_code("inlook needs access to Gmail"), None);
     }
 
     #[test]

@@ -429,7 +429,7 @@ fn answer(job: Job, cache: &mut IconCache, done: &impl Fn(Done) -> bool) -> bool
         }
         Job::Logo { generation, path } => {
             let result = std::fs::read(&path)
-                .map_err(|_| "Hyperbox could not read this file.".to_owned())
+                .map_err(|_| "inlook could not read this file.".to_owned())
                 .and_then(|bytes| logo::read(bytes).map_err(str::to_owned));
             done(Done::Logo(generation, result))
         }
@@ -1114,7 +1114,7 @@ impl qobject::SignatureEditor {
             Err(()) => {
                 self.as_mut().set_logo_state(QString::from("failed"));
                 self.as_mut().set_logo_error(QString::from(
-                    "Hyperbox could not upload the logo. Check your connection, then try again.",
+                    "inlook could not upload the logo. Check your connection, then try again.",
                 ));
                 if self.rust().save_waits {
                     self.as_mut().rust_mut().save_waits = false;
@@ -1298,7 +1298,7 @@ impl qobject::SignatureEditor {
         let read = result.and_then(|(answer, made, base)| {
             let next = read_answer_with(&answer.value, &base, &made).inspect_err(|e| {
                 self.as_mut()
-                    .log_line(&format!("Hyperbox did not use the answer: {e}."));
+                    .log_line(&format!("inlook did not use the answer: {e}."));
             })?;
             Ok((next, made))
         });

@@ -103,7 +103,7 @@ pub async fn downloaded(engine: &Engine, named: Named) -> Result<Original> {
     let known = original(engine, named).await?;
     if known.body.missing {
         return Err(Error::Server {
-            message: "Hyperbox could not download the original message.".into(),
+            message: "inlook could not download the original message.".into(),
             retry_after: None,
         });
     }

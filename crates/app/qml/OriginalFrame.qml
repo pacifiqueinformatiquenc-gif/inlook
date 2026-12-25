@@ -272,12 +272,12 @@ FocusScope {
                 readonly property string provider: root.head?.provider || qsTr("the server")
                 readonly property var problem: ({
                     offline: { icon: "wifi-off", title: qsTr("You are offline"), button: qsTr("Try again"),
-                               body: qsTr("Hyperbox downloads the original from %1 when you open it. Connect to the internet, then try again.").arg(provider) },
+                               body: qsTr("inlook downloads the original from %1 when you open it. Connect to the internet, then try again.").arg(provider) },
                     auth: { icon: "lock", title: qsTr("Sign in again"), button: qsTr("Open account settings"),
-                            body: qsTr("This account needs a new sign-in before Hyperbox can download the original.") },
+                            body: qsTr("This account needs a new sign-in before inlook can download the original.") },
                     gone: { icon: "alert", title: root.head?.provider ? qsTr("%1 no longer has this message").arg(provider) : qsTr("The server no longer has this message"),
-                            body: qsTr("It was deleted or moved on another device, so Hyperbox cannot show the original."), button: "" },
-                    failed: { icon: "alert", title: qsTr("Hyperbox could not get the original"), button: qsTr("Try again"),
+                            body: qsTr("It was deleted or moved on another device, so inlook cannot show the original."), button: "" },
+                    failed: { icon: "alert", title: qsTr("inlook could not get the original"), button: qsTr("Try again"),
                               body: qsTr("The server did not answer as expected. Try again in a moment.") }
                 })[root.phase] ?? null
                 visible: problem !== null
@@ -389,7 +389,7 @@ FocusScope {
         function show(part, file) {
             const p = root.info?.parts[part]
             if (!p) return
-            if (String(file) === "") return root.notify(qsTr("Hyperbox could not open this part"))
+            if (String(file) === "") return root.notify(qsTr("inlook could not open this part"))
             const item = { draftId: "original", fileId: String(part), name: p.name || root.defaultName(p), mimeType: p.mime, size: p.size }
             localCopies = { [key(item)]: { path: Format.filePath(file), url: file } }
             showFiles([item], 0, null)

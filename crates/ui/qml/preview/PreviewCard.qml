@@ -35,18 +35,18 @@ Item {
     readonly property var spec: ({
         offline: ["wifi-off", "", qsTr("This file is not on this computer yet. Connect to the internet to preview it."), []],
         failed: ["alert", "danger", qsTr("This file did not download."), [[qsTr("Try again"), "secondary", "", "download"]]],
-        busy: ["clock", "warning", qsTr("Gmail asked Hyperbox to wait. The file downloads at %1.").arg(retryAt), []],
+        busy: ["clock", "warning", qsTr("Gmail asked inlook to wait. The file downloads at %1.").arg(retryAt), []],
         gone: ["trash", "", qsTr("This file is no longer on the server."), []],
         tooLarge: [kindIcon, "", qsTr("This file is %1. Download it to preview it.").arg(size),
             [[qsTr("Download and preview"), "primary", "", "download"], [qsTr("Save"), "secondary", "download", "save"], [qsTr("Open in app"), "secondary", "external", "open"]]],
         imageTooLarge: ["image", "", qsTr("This image is too large to preview. Open it in an app."), [[qsTr("Open in app"), "primary", "external", "open"]]],
         password: ["lock", "", qsTr("This PDF is protected with a password."), []],
-        cannotRead: ["alert", "danger", qsTr("Hyperbox cannot read this file. It may be damaged."),
+        cannotRead: ["alert", "danger", qsTr("inlook cannot read this file. It may be damaged."),
             [[qsTr("Open in app"), "secondary", "external", "open"], [qsTr("Save"), "secondary", "download", "save"]]],
-        noPlayer: [kindIcon, "", qsTr("Hyperbox cannot play this file on this computer."),
+        noPlayer: [kindIcon, "", qsTr("inlook cannot play this file on this computer."),
             [[qsTr("Open in app"), "secondary", "external", "open"], [qsTr("Save"), "secondary", "download", "save"]]],
-        blocked: ["shield", "", qsTr("Hyperbox does not open files that can run programs. You can save it."), [[qsTr("Save"), "primary", "download", "save"]]],
-        unsupported: [kindIcon, "", qsTr("Hyperbox cannot preview this kind of file."),
+        blocked: ["shield", "", qsTr("inlook does not open files that can run programs. You can save it."), [[qsTr("Save"), "primary", "download", "save"]]],
+        unsupported: [kindIcon, "", qsTr("inlook cannot preview this kind of file."),
             [[qsTr("Open in app"), "primary", "external", "open"], [qsTr("Open with…"), "secondary", "", "openWith"], [qsTr("Save"), "secondary", "download", "save"]]]
     })[phase] ?? ["file", "", "", []]
 

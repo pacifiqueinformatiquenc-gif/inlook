@@ -26,7 +26,7 @@ Loader {
             tone: busy ? "warning" : "danger"
             icon: busy ? "clock" : "alert"
             polite: true
-            text: busy ? qsTr("Could not load this thread: Hyperbox is busy saving mail.")
+            text: busy ? qsTr("Could not load this thread: inlook is busy saving mail.")
                        : qsTr("Could not load this thread: the mail database did not answer.")
             action: qsTr("Try again")
             onActionClicked: root.reader.retryRead(root.thread)

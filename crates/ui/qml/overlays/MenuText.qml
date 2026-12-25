@@ -3,7 +3,7 @@ import Hyperbox.Ui
 
 // A row of a Menu that is not an item; the keys skip it.
 //     MenuText { text: qsTr("3 selected") }                                  // the title, first
-//     MenuText { note: true; text: qsTr("Hyperbox must be open at that time.") }  // a note, last
+//     MenuText { note: true; text: qsTr("inlook must be open at that time.") }  // a note, last
 // .hb-menu__title: 500 12px/16px fg-subtle; .hb-menu__note: 400 12px/16px, it wraps. Both have
 // padding 6px 8px 4px. A title that the menu cuts shows its whole text on hover, as a cut item does.
 Label {

@@ -1,6 +1,8 @@
 //! The Hyperbox app library: the QML module `Hyperbox` and the bridge objects it uses.
 //! It imports `Hyperbox.Ui` (Theme and the components) from the hyperbox-ui crate.
 //! Binaries call [`init`] before they create a QML engine.
+//!
+//! `i18n`: translation packs (Qt `.qm` built from `i18n/hyperbox_<lang>.ts`).
 
 pub mod account_avatar;
 pub mod account_icons;
@@ -27,6 +29,7 @@ pub mod fold_rule;
 pub mod graphics;
 pub mod html;
 pub mod hyperbox_file;
+pub mod i18n;
 pub mod install;
 pub mod instance;
 mod invitation_card;

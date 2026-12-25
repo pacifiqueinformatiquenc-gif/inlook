@@ -118,23 +118,23 @@ Item {
         const provider = stack.provider
         switch (b.kind) {
         case "auth":
-            return qsTr("%1 signed you out. Sign in and Hyperbox sends it.").arg(provider)
+            return qsTr("%1 signed you out. Sign in and inlook sends it.").arg(provider)
         case "blocked":
             if (b.reason === "adminConsent")
-                return qsTr("Hyperbox cannot send from %1 until you or your admin approve it. Then Hyperbox sends it.").arg(view?.account_name ?? provider)
+                return qsTr("inlook cannot send from %1 until you or your admin approve it. Then inlook sends it.").arg(view?.account_name ?? provider)
             if (b.reason === "trustChanged")
-                return qsTr("Hyperbox cannot send from %1 until you trust the new certificate of Bridge. Then Hyperbox sends it.").arg(view?.account_name ?? provider)
-            return qsTr("%1 does not take mail from Hyperbox now. Hyperbox kept the message in the Outbox.").arg(provider)
+                return qsTr("inlook cannot send from %1 until you trust the new certificate of Bridge. Then inlook sends it.").arg(view?.account_name ?? provider)
+            return qsTr("%1 does not take mail from inlook now. inlook kept the message in the Outbox.").arg(provider)
         case "recipient":
             if (b.address)
-                return qsTr("%1 could not deliver to %2. Hyperbox kept the message in the Outbox.").arg(provider).arg(b.address)
-            return qsTr("%1 rejected the message. Hyperbox kept it in the Outbox.").arg(provider)
+                return qsTr("%1 could not deliver to %2. inlook kept the message in the Outbox.").arg(provider).arg(b.address)
+            return qsTr("%1 rejected the message. inlook kept it in the Outbox.").arg(provider)
         case "rejected":
-            return qsTr("%1 rejected the message. Hyperbox kept it in the Outbox.").arg(provider)
+            return qsTr("%1 rejected the message. inlook kept it in the Outbox.").arg(provider)
         case "tooLarge":
-            return qsTr("The message is too large for %1. Hyperbox kept it in the Outbox.").arg(provider)
+            return qsTr("The message is too large for %1. inlook kept it in the Outbox.").arg(provider)
         default:
-            return qsTr("Hyperbox could not send the message. It is in the Outbox.")
+            return qsTr("inlook could not send the message. It is in the Outbox.")
         }
     }
     // A sign-in or an approval waits for the person: the account's page has the fix. A message that

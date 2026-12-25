@@ -534,7 +534,7 @@ impl Bookings {
                 .store(BOOKING_ACCOUNT, SecretKind::BookingKey, key)
                 .await
                 .map_err(|_| {
-                    Refusal::text("Hyperbox could not save the booking key in your keyring.")
+                    Refusal::text("inlook could not save the booking key in your keyring.")
                 })?;
         }
         Ok(())

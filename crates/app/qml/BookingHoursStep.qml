@@ -12,7 +12,7 @@ ColumnLayout {
     objectName: "bookingHoursStep"
     property var schedule: ({ weekly: [[], [], [], [], [], [], []], overrides: {}, timezone: "" })
     property string title: qsTr("Set your hours")
-    property string lede: qsTr("When people can book you. Hyperbox used weekdays, 9 AM to 5 PM.")
+    property string lede: qsTr("When people can book you. inlook used weekdays, 9 AM to 5 PM.")
     signal edited(var schedule)
     spacing: 0
 

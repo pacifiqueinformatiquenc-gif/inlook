@@ -43,7 +43,7 @@ impl CalDav {
         previous: Option<&CalendarObject>,
     ) -> Result<WriteResult> {
         let ics = object.raw.as_deref().ok_or_else(|| {
-            Error::Invalid("Hyperbox has no calendar text to write for this event.".into())
+            Error::Invalid("inlook has no calendar text to write for this event.".into())
         })?;
         let target = collection(calendar);
         let stored = previous.and_then(|p| {

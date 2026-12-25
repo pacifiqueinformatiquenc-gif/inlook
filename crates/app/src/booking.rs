@@ -283,11 +283,11 @@ fn text(args: &Value, key: &str) -> String {
 
 fn parse<T: serde::de::DeserializeOwned>(value: &Value) -> Answer<T> {
     serde_json::from_value(value.clone())
-        .map_err(|_| Refusal::text("Hyperbox could not read this request."))
+        .map_err(|_| Refusal::text("inlook could not read this request."))
 }
 
 fn to_json(value: impl serde::Serialize) -> Answer<Value> {
-    serde_json::to_value(value).map_err(|_| Refusal::text("Hyperbox could not read the answer."))
+    serde_json::to_value(value).map_err(|_| Refusal::text("inlook could not read the answer."))
 }
 
 /// One call of the screens. `args` is the JSON the QML sent.

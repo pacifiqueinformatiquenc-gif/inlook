@@ -96,7 +96,7 @@ FocusScope {
     readonly property string slugHint: ({
         taken: qsTr("Someone else has %1.").arg(BookingKit.base + draft.slug),
         short: qsTr("Use at least 3 letters or numbers."),
-        offline: qsTr("You are offline. Hyperbox checks the link when you are back online, before booking turns on."),
+        offline: qsTr("You are offline. inlook checks the link when you are back online, before booking turns on."),
         invalid: slugText
     })[slugState] ?? qsTr("Letters, numbers and dashes. Spaces become dashes as you type.")
 
@@ -130,7 +130,7 @@ FocusScope {
             Layout.fillWidth: true
             transform: rise.shift
             EnterRise { id: rise; target: grid }
-            label: [qsTr("Your page"), qsTr("How Hyperbox finds your free times"), qsTr("Your week")][root.step - 1]
+            label: [qsTr("Your page"), qsTr("How inlook finds your free times"), qsTr("Your week")][root.step - 1]
             labelExtras: [Label {
                 visible: root.step === 3
                 style: Theme.text.labelSm
@@ -200,7 +200,7 @@ FocusScope {
                 style: Theme.text.row
                 lineHeight: Theme.px(20)
                 color: Theme.fgMuted
-                text: qsTr("People open it to book a time with you. Hyperbox filled it in from your %1 account.").arg(BookingKit.accounts[0]?.name ?? "")
+                text: qsTr("People open it to book a time with you. inlook filled it in from your %1 account.").arg(BookingKit.accounts[0]?.name ?? "")
             }
             TextField {
                 id: nameField
@@ -362,8 +362,8 @@ FocusScope {
                 maximumWidth: 320
                 style: Theme.text.caption
                 color: Theme.fgMuted
-                text: BookingKit.snapshot.kept > 0 ? qsTr("Hyperbox brings back your event types from last time. You can change them later.")
-                    : qsTr("Hyperbox also makes your first event type, “30 min meeting”. You can change it or add more later.")
+                text: BookingKit.snapshot.kept > 0 ? qsTr("inlook brings back your event types from last time. You can change them later.")
+                    : qsTr("inlook also makes your first event type, “30 min meeting”. You can change it or add more later.")
             }
         }
     }

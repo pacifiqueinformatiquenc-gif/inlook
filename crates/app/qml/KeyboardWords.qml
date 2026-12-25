@@ -247,7 +247,7 @@ QtObject {
         case "modifiers":
             return { text: qsTr("Press a key with %1.").arg(cap([status.hint])), tone: "info" }
         case "unknown":
-            return { text: qsTr("Hyperbox cannot use this key. Press another key."), tone: "danger" }
+            return { text: qsTr("inlook cannot use this key. Press another key."), tone: "danger" }
         case "tab":
             return { text: qsTr("%1 moves between controls. Press another key.").arg(cap(status.presses, true)), tone: "danger" }
         case "backspace":
@@ -321,11 +321,11 @@ QtObject {
         case "duplicate":
             return { text: qsTr("%1 has %2 already.").arg(label(action)).arg(cap(presses)) + " " + another, tone: "info" }
         case "too_many":
-            return danger(qsTr("Hyperbox keeps 512 keys of your own at most, so it cannot add %1. Remove one first.").arg(key))
+            return danger(qsTr("inlook keeps 512 keys of your own at most, so it cannot add %1. Remove one first.").arg(key))
         case "clash":
             return clashLine(check.clashes, action, presses)
         }
-        return danger(qsTr("Hyperbox cannot use this key.") + " " + another)
+        return danger(qsTr("inlook cannot use this key.") + " " + another)
     }
     function clashLine(clashes, action, presses) {
         const key = cap(presses, true)
@@ -366,16 +366,16 @@ QtObject {
     // (empty for "Unreadable"), text }.
     function problemLine(problem) {
         if (problem.reason === "unreadable")
-            return { presses: [], text: qsTr("Hyperbox cannot read this saved key.") }
+            return { presses: [], text: qsTr("inlook cannot read this saved key.") }
         if (problem.reason === "unknown_action")
-            return { presses: problem.presses, text: qsTr("An action this version of Hyperbox does not have.") }
+            return { presses: problem.presses, text: qsTr("An action this version of inlook does not have.") }
         const group = groupOf(problem.action)
         const prefix = qsTr("%1 (%2):").arg(label(problem.action)).arg(group ? group.word : "")
         const say = text => ({ presses: problem.presses, text: prefix + " " + text })
         const c = problem.clash
         switch (problem.reason) {
         case "duplicate_built_in": return say(qsTr("this is now a built-in key."))
-        case "duplicate": return say(qsTr("this key is saved two times. Hyperbox uses one."))
+        case "duplicate": return say(qsTr("this key is saved two times. inlook uses one."))
         case "clash":
             if (c && c.kind === "prefix" && c.shorter)
                 return say(qsTr("this key starts other keys, such as %1 on %2.").arg(cap(c.presses)).arg(label(c.action)))
@@ -388,10 +388,10 @@ QtObject {
         case "system": return say(qsTr("your desktop uses this key."))
         case "one_step_only": return say(qsTr("this action now takes one press."))
         case "types_text": return say(qsTr("%1 types text where you write now.").arg(cap(problem.presses)))
-        case "too_many": return say(qsTr("Hyperbox keeps 512 keys of your own at most."))
+        case "too_many": return say(qsTr("inlook keeps 512 keys of your own at most."))
         }
         // A key that does not read: never show its text as caps.
-        return { presses: [], text: prefix + " " + qsTr("Hyperbox cannot read this key.") }
+        return { presses: [], text: prefix + " " + qsTr("inlook cannot read this key.") }
     }
     // What a problem's × says to a screen reader.
     function problemRemoveName(problem) {

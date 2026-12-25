@@ -116,7 +116,7 @@ T.Control {
                                     name: modelData
                                     size: 28
                                     photoSource: card.modelData.value === "initials" ? ""
-                                        : "qrc:/qt/qml/Hyperbox/Ui/qml/images/face-" + card.modelData.value + "-" + (index + 1) + ".png"
+                                        : "qrc:/qt/qml/inlook/Ui/qml/images/face-" + card.modelData.value + "-" + (index + 1) + ".png"
                                 }
                             }
                         }

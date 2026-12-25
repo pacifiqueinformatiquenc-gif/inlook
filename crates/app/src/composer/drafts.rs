@@ -361,7 +361,7 @@ fn opened(qt: &CxxQtThread<qobject::Composer>, asked: String, result: Result<Str
         match result {
             Ok(json) => c.draft_opened(QString::from(json.as_str()), asked),
             Err(e) => c.draft_open_failed(
-                QString::from(format!("Hyperbox could not open the draft: {e}").as_str()),
+                QString::from(format!("inlook could not open the draft: {e}").as_str()),
                 asked,
             ),
         }
@@ -395,10 +395,10 @@ impl qobject::Composer {
         ) {
             Ok(()) => "",
             Err(Unsaved::Saving) => {
-                "Hyperbox is still saving your draft. Wait a moment, then try again."
+                "inlook is still saving your draft. Wait a moment, then try again."
             }
             Err(Unsaved::Failed) => {
-                "Hyperbox could not save a draft. Open it to see why, then try again."
+                "inlook could not save a draft. Open it to see why, then try again."
             }
         };
         QString::from(problem)

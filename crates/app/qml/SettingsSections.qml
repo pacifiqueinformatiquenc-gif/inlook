@@ -14,7 +14,7 @@ QtObject {
     readonly property var summaries: ({ [qsTr("General")]: qsTr("Startup, sender photos, updates and usage data"),
         [qsTr("Appearance")]: qsTr("Theme, style, layout, mail list and messages"), [qsTr("Keyboard")]: qsTr("Keys for each action, and keys of your own"),
         [qsTr("Accounts")]: qsTr("Your accounts and sync"),
-        [qsTr("Import and export")]: qsTr("Move Hyperbox to another computer, or keep a copy"),
+        [qsTr("Import and export")]: qsTr("Move inlook to another computer, or keep a copy"),
         [qsTr("Notifications")]: qsTr("New mail and bookings"), [qsTr("Privacy")]: qsTr("Remote images"),
         [qsTr("Booking")]: qsTr("Link, event types and hours"), [qsTr("AI")]: qsTr("Agents that use your mail and calendar"),
         [qsTr("Advanced")]: qsTr("Message loading, search and editor"),

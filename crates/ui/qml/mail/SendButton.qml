@@ -356,7 +356,7 @@ RowLayout {
             MenuSeparator {}
             MenuText {
                 note: true
-                text: qsTr("Hyperbox must be open at that time.")
+                text: qsTr("inlook must be open at that time.")
             }
         }
     }

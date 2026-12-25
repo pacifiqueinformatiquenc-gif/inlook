@@ -184,7 +184,7 @@ async fn fetch_image(url: &str) -> Result<Vec<u8>, String> {
         return Err("only https: addresses are fetched".into());
     }
     let host = url.host_str().ok_or("the address has no host")?.to_owned();
-    let client = client(&host, true).ok_or("Hyperbox could not start the download")?;
+    let client = client(&host, true).ok_or("inlook could not start the download")?;
     let (bytes, _) = fetch(&client, url, MAX_IMAGE_BYTES, false).await?;
     raster_or_drawn(bytes)
 }

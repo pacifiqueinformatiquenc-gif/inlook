@@ -129,12 +129,12 @@ ColumnLayout {
         recordingAction = ""
         const key = words.capOf(keys)
         if (status.offer === "move" && answer.removed.length === 1) {
-            showToast(qsTr("Hyperbox moved %1 to %2").arg(key).arg(words.label(row.action)),
+            showToast(qsTr("inlook moved %1 to %2").arg(key).arg(words.label(row.action)),
                       { action: answer.removed[0].action, keys: answer.removed[0].keys })
         } else {
             const parts = answer.removed.map(r => qsTr("%1 from %2").arg(words.cap(r.presses)).arg(words.label(r.action)))
             const removed = parts.length < 2 ? parts.join("") : parts.slice(0, -1).join(", ") + " " + qsTr("and") + " " + parts[parts.length - 1]
-            showToast(qsTr("Hyperbox added %1 to %2 and removed %3").arg(key).arg(words.label(row.action)).arg(removed),
+            showToast(qsTr("inlook added %1 to %2 and removed %3").arg(key).arg(words.label(row.action)).arg(removed),
                       { action: answer.removed[0]?.action ?? "", keys: answer.removed[0]?.keys ?? "" })
         }
         row.forceActiveFocus(Qt.TabFocusReason)
@@ -142,7 +142,7 @@ ColumnLayout {
     function removeKey(row, keys, presses, index, viaKeyboard) {
         const answer = Keymap.remove(row.action, keys)
         if (!answer.ok) return
-        showToast(qsTr("Hyperbox removed %1 from %2").arg(words.cap(presses)).arg(words.label(row.action)),
+        showToast(qsTr("inlook removed %1 from %2").arg(words.cap(presses)).arg(words.label(row.action)),
                   { action: row.action, row: true })
         const reason = viaKeyboard ? Qt.TabFocusReason : Qt.MouseFocusReason
         Qt.callLater(() => row.focusAfterRemove(index, reason))
@@ -193,9 +193,9 @@ ColumnLayout {
         const problem = problems[position]
         const presses = problem.presses ?? []
         if (!Keymap.removeProblem(position)) return
-        const text = problem.aside ? qsTr("Hyperbox removed %1, a key that was set aside").arg(words.cap(presses))
-            : presses.length > 0 ? qsTr("Hyperbox removed %1, a key that did not load").arg(words.cap(presses))
-            : qsTr("Hyperbox removed a key that did not load")
+        const text = problem.aside ? qsTr("inlook removed %1, a key that was set aside").arg(words.cap(presses))
+            : presses.length > 0 ? qsTr("inlook removed %1, a key that did not load").arg(words.cap(presses))
+            : qsTr("inlook removed a key that did not load")
         showToast(text, { problem: position })
         Qt.callLater(() => {
             const next = problemsCard.removeButtonAt(Math.min(position, problems.length - 1))
@@ -207,9 +207,9 @@ ColumnLayout {
         const count = problems.length
         const kind = words.problemKind(problems)
         Keymap.clearProblems()
-        showToast(kind === "mixed" ? qsTr("Hyperbox removed %1 keys that did not work").arg(count)
-            : kind === "aside" ? (count === 1 ? qsTr("Hyperbox removed 1 key that was set aside") : qsTr("Hyperbox removed %1 keys that were set aside").arg(count))
-            : count === 1 ? qsTr("Hyperbox removed 1 key that did not load") : qsTr("Hyperbox removed %1 keys that did not load").arg(count),
+        showToast(kind === "mixed" ? qsTr("inlook removed %1 keys that did not work").arg(count)
+            : kind === "aside" ? (count === 1 ? qsTr("inlook removed 1 key that was set aside") : qsTr("inlook removed %1 keys that were set aside").arg(count))
+            : count === 1 ? qsTr("inlook removed 1 key that did not load") : qsTr("inlook removed %1 keys that did not load").arg(count),
                   { button: () => problemsCard.button })
         search.input.forceActiveFocus(Qt.TabFocusReason)
     }
@@ -230,9 +230,9 @@ ColumnLayout {
     function switchPreset(id, aside) {
         if (!Keymap.setPreset(id)) return
         const name = words.presetName(id)
-        showToast(aside === 0 ? qsTr("Hyperbox switched to the %1 keys").arg(name)
-            : aside === 1 ? qsTr("Hyperbox switched to the %1 keys and set 1 key aside").arg(name)
-            : qsTr("Hyperbox switched to the %1 keys and set %2 keys aside").arg(name).arg(aside),
+        showToast(aside === 0 ? qsTr("inlook switched to the %1 keys").arg(name)
+            : aside === 1 ? qsTr("inlook switched to the %1 keys and set 1 key aside").arg(name)
+            : qsTr("inlook switched to the %1 keys and set %2 keys aside").arg(name).arg(aside),
                   { preset: true })
     }
 
@@ -247,9 +247,9 @@ ColumnLayout {
         const kept = wholeProblem ? 0 : problems.length
         const whole = wholeProblem
         Keymap.resetAll()
-        const text = whole && own === 0 ? qsTr("Hyperbox removed your saved keys")
-            : kept > 0 ? qsTr("Hyperbox removed %1 keys").arg(own + kept)
-            : own === 1 ? qsTr("Hyperbox removed 1 key of your own") : qsTr("Hyperbox removed %1 keys of your own").arg(own)
+        const text = whole && own === 0 ? qsTr("inlook removed your saved keys")
+            : kept > 0 ? qsTr("inlook removed %1 keys").arg(own + kept)
+            : own === 1 ? qsTr("inlook removed 1 key of your own") : qsTr("inlook removed %1 keys of your own").arg(own)
         const button = resetButton
         showToast(text, { button: () => whole && own === 0 ? problemsCard.button : button })
         search.input.forceActiveFocus(Qt.TabFocusReason)
@@ -260,7 +260,7 @@ ColumnLayout {
         if (!wholeProblem)
             for (const problem of problems)
                 list.push({ presses: problem.presses ?? [], text: problem.reason === "unknown_action" || !Keymap.actions[problem.action]
-                    ? qsTr("An action this version of Hyperbox does not have (did not load)")
+                    ? qsTr("An action this version of inlook does not have (did not load)")
                     : (problem.aside ? qsTr("%1 (set aside)") : qsTr("%1 (did not load)")).arg(words.label(problem.action)) })
         return list
     }
@@ -478,7 +478,7 @@ ColumnLayout {
                     Repeater {
                         model: root.keySearch
                             ? [qsTr("Clear the search, then select an action and press %1.").arg(root.words.cap(["Enter"])),
-                               qsTr("Hyperbox puts %1 in the recorder.").arg(root.words.cap(root.searchRecorder.pressHints))]
+                               qsTr("inlook puts %1 in the recorder.").arg(root.words.cap(root.searchRecorder.pressHints))]
                             : [qsTr("Search by the action's name or by a key such as %1, or select the keyboard button and press the keys.").arg(root.words.cap(Keymap.presses("mail.selectDown")))]
                         delegate: KeyText {
                             required property string modelData
@@ -555,8 +555,8 @@ ColumnLayout {
         property var clashes: []
         title: qsTr("Switch to the %1 keys?").arg(root.words.presetName(preset))
         body: clashes.length === 1
-            ? qsTr("1 key of your own clashes with them. Hyperbox sets it aside and keeps it saved. It works again when you switch back.")
-            : qsTr("%1 keys of your own clash with them. Hyperbox sets them aside and keeps them saved. They work again when you switch back.").arg(clashes.length)
+            ? qsTr("1 key of your own clashes with them. inlook sets it aside and keeps it saved. It works again when you switch back.")
+            : qsTr("%1 keys of your own clash with them. inlook sets them aside and keeps them saved. They work again when you switch back.").arg(clashes.length)
         confirmText: qsTr("Switch")
         onAccepted: {
             root.switchPreset(preset, clashes.length)
@@ -582,7 +582,7 @@ ColumnLayout {
                 : kind === "load" ? qsTr("Remove your %1 keys and the %2 that did not load?")
                 : root.problems.length === 1 ? qsTr("Remove your %1 keys and the %2 that is set aside?")
                 : qsTr("Remove your %1 keys and the %2 that are set aside?")).arg(root.ownCount).arg(root.problems.length)
-        body: unreadable ? qsTr("Hyperbox cannot read them, so it cannot list them. Every action keeps its built-in keys.")
+        body: unreadable ? qsTr("inlook cannot read them, so it cannot list them. Every action keeps its built-in keys.")
             : qsTr("Every action keeps its built-in keys.")
         confirmText: unreadable ? qsTr("Remove saved keys") : count === 1 ? qsTr("Remove 1 key") : qsTr("Remove %1 keys").arg(count)
         onAccepted: root.resetAll()

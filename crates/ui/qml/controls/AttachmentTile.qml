@@ -94,7 +94,7 @@ T.Control {
     // What the tooltip and a screen reader say of a tile that cannot act now.
     readonly property string why: inert && note !== "" ? note
         : unavailable !== "" ? unavailable
-        : runsCode ? qsTr("Hyperbox does not open files that can run programs.") : ""
+        : runsCode ? qsTr("inlook does not open files that can run programs.") : ""
 
     // Its keymap keys are the tile's while it has the focus, before any shortcut of the window.
     Keys.onShortcutOverride: event => event.accepted = !root.inert

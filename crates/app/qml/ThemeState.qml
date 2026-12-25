@@ -34,7 +34,7 @@ QtObject {
     // light }, each version holding a `palette`. Null while the list is still loading.
     function entry(id) {
         if (id === "hyperbox")
-            return { id, kind: "builtin", name: "Hyperbox", origin: qsTr("Built-in"),
+            return { id, kind: "builtin", name: "inlook", origin: qsTr("Built-in"),
                      dark: { palette: Theme._palettes.dark }, light: { palette: Theme._palettes.light } }
         if (id === "desktop")
             return { id, kind: "desktop", name: qsTr("Desktop"), origin: DesktopTheme.origin,

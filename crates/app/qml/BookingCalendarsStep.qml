@@ -48,7 +48,7 @@ ColumnLayout {
         style: Theme.text.row
         lineHeight: Theme.px(20)
         color: Theme.fgMuted
-        text: qsTr("Hyperbox never offers a time when one of these calendars is busy.")
+        text: qsTr("inlook never offers a time when one of these calendars is busy.")
     }
     // .bk-cals: accounts and their calendars, 24 px under the lede.
     ColumnLayout {

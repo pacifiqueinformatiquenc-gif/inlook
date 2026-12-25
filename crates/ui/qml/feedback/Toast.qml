@@ -24,7 +24,7 @@ T.Popup {
     id: control
 
     property string message
-    // The message as a sentence with keys (KeyText markup: "Hyperbox removed ⟦Y⟧ from Archive"),
+    // The message as a sentence with keys (KeyText markup: "inlook removed ⟦Y⟧ from Archive"),
     // drawn in place of `message`; `message` is then what screen readers hear.
     property string keyMessage
     // "" | "error" | "inverse"

@@ -472,7 +472,7 @@ impl Agents {
                 Some(undo)
             }
             Some(_) => {
-                return Err(Error::Rejected("Hyperbox cannot undo this change.".into()));
+                return Err(Error::Rejected("inlook cannot undo this change.".into()));
             }
             None => None,
         };

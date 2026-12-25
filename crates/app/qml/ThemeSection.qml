@@ -165,7 +165,7 @@ ColumnLayout {
         MenuItem { icon.name: "file"; text: qsTr("Import from a file…"); onTriggered: root.importRequested("file") }
         MenuItem { icon.name: "copy"; text: qsTr("Paste from clipboard…"); onTriggered: root.importRequested("clipboard") }
         MenuSeparator {}
-        MenuText { text: qsTr("Reads Hyperbox, KDE, qt6ct, base16, base24, pywal, matugen and GTK 4 colors") }
+        MenuText { text: qsTr("Reads inlook, KDE, qt6ct, base16, base24, pywal, matugen and GTK 4 colors") }
     }
 
     Menu {
@@ -210,7 +210,7 @@ ColumnLayout {
         property var entry: null
         fileMode: FileDialog.SaveFile
         defaultSuffix: "hyperbox-theme"
-        nameFilters: [qsTr("Hyperbox themes (*.hyperbox-theme)")]
+        nameFilters: [qsTr("inlook themes (*.hyperbox-theme)")]
         currentFolder: StandardPaths.writableLocation(StandardPaths.DownloadLocation)
         onAccepted: {
             const e = entry

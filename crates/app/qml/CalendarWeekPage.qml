@@ -311,7 +311,7 @@ FocusScope {
         }
         return ""
     }
-    readonly property string windowTitle: (scopeName || qsTr("Unified Calendar")) + " · Hyperbox"
+    readonly property string windowTitle: (scopeName || qsTr("Unified Calendar")) + " · inlook"
     readonly property var busyDays: {
         const counts = Array(band.mode === "month" ? 42 : 7).fill(0)
         for (const event of band.data.events ?? []) {
@@ -593,7 +593,7 @@ FocusScope {
             if (choice.keep && shown) {
                 card.refused = message
             } else {
-                conflictToastFor(choice.keep ? qsTr("Hyperbox could not keep your version of “%1”. %2 refused the change.").arg(title).arg(provider) : message,
+                conflictToastFor(choice.keep ? qsTr("inlook could not keep your version of “%1”. %2 refused the change.").arg(title).arg(provider) : message,
                     { tone: "error", action: choice.keep ? qsTr("Show") : "", onAct: () => root.showConflict(choice.key) })
             }
             conflictChoices.delete(request)

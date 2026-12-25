@@ -865,7 +865,7 @@ impl qobject::Composer {
                 Ok(Some(value)) => (value.to_string(), String::new()),
                 Ok(None) => (
                     String::new(),
-                    "Hyperbox can attach it once it is in Sent".to_string(),
+                    "inlook can attach it once it is in Sent".to_string(),
                 ),
                 Err(e) => {
                     log::warn!("forward as attachment: {e}");
@@ -874,7 +874,7 @@ impl qobject::Composer {
                             "Connect to the internet to forward this message as an attachment."
                         }
                         Error::NotFound(_) => "This message is no longer on the server.",
-                        _ => "Hyperbox could not download the message. Try again.",
+                        _ => "inlook could not download the message. Try again.",
                     };
                     (String::new(), text.to_string())
                 }

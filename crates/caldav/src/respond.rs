@@ -72,7 +72,7 @@ pub(crate) fn answered(
         .iana_name()
         .unwrap_or("UTC")
         .to_owned();
-    let unreadable = || Error::Rejected("Hyperbox cannot read this invitation.".into());
+    let unreadable = || Error::Rejected("inlook cannot read this invitation.".into());
     let parsed = hyperbox_ical::parse(ics.as_bytes(), &floating).map_err(|_| unreadable())?;
     let object = (parsed.objects.into_iter())
         .find(|o| o.uid == key.uid)

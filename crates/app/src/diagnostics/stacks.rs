@@ -72,7 +72,7 @@ pub(super) fn note_earlier(dir: &Path) {
         if let Some(stack) = run.and_then(|run| native_stack(dir, run)) {
             let signal = stack.signal.and_then(hyperbox_crash::signal_name);
             log::warn!(
-                "Hyperbox ended with {} since an earlier start; stack: {}\n{}",
+                "inlook ended with {} since an earlier start; stack: {}\n{}",
                 signal.unwrap_or("a fatal signal"),
                 path.display(),
                 text(&stack)

@@ -1300,7 +1300,7 @@ pub(super) mod tests {
         let failed = SignInError::Failed(Error::Auth("401 from the profile".into()));
         assert_eq!(
             failed.text(),
-            "Hyperbox could not finish the sign-in. Try again."
+            "inlook could not finish the sign-in. Try again."
         );
         assert!(failed.details().contains("401 from the profile"));
         let keyring = SignInError::Keyring(Error::Storage("the keyring failed: locked".into()));

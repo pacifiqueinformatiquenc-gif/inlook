@@ -47,7 +47,7 @@ T.AbstractButton {
     Accessible.name: name
     Accessible.description: below ? qsTr("Below AAA") : origin
 
-    readonly property string tooltip: unavailable ? qsTr("Hyperbox found no desktop colors. Choose a color scheme in your desktop settings.")
+    readonly property string tooltip: unavailable ? qsTr("inlook found no desktop colors. Choose a color scheme in your desktop settings.")
                                       : below ? qsTr("%1. Some colors are below AAA (7:1)").arg(origin)
                                       : origin
     // Made on the first hover or focus, as IconButton's: the picker makes many rows at once.

@@ -51,7 +51,7 @@ Rectangle {
                     const h = Math.max(1, image.sourceSize.height)
                     return Qt.vector2d(Math.min(1, h / w), Math.min(1, w / h))
                 }
-                fragmentShader: "qrc:/qt/qml/Hyperbox/Ui/qml/foundation/shaders/avatar.frag.qsb"
+                fragmentShader: "qrc:/qt/qml/inlook/Ui/qml/foundation/shaders/avatar.frag.qsb"
             }
         }
     }

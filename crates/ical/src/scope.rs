@@ -283,7 +283,7 @@ fn validate(edit: &EventEdit) -> Result<()> {
     }
     if edit.add_meet {
         return Err(rejected(
-            "Hyperbox cannot add a video meeting to an event in this calendar.",
+            "inlook cannot add a video meeting to an event in this calendar.",
         ));
     }
     let valid = match &edit.when {
@@ -309,7 +309,7 @@ fn validate(edit: &EventEdit) -> Result<()> {
 fn only_overrides(object: &Object, id: &str, action: &Action) -> Result<Outcome> {
     if action.scope == Scope::Following {
         return Err(rejected(
-            "Hyperbox has only some occurrences of this series. Change them one at a time.",
+            "inlook has only some occurrences of this series. Change them one at a time.",
         ));
     }
     let mut object = object.clone();
@@ -1019,7 +1019,7 @@ impl Shift {
         let kind = |when: &When| matches!(when, When::Timed { .. });
         if kind(shown) != kind(new) || kind(new) != kind(series) {
             return Err(rejected(
-                "Hyperbox cannot change a repeating event between whole-day and timed. Change one occurrence, or make a new event.",
+                "inlook cannot change a repeating event between whole-day and timed. Change one occurrence, or make a new event.",
             ));
         }
         let bad = || invalid("Choose a valid start and end for this event.");

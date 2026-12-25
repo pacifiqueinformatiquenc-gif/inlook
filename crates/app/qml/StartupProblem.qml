@@ -41,22 +41,22 @@ Rectangle {
     readonly property var words: ({
         corrupt: {
             title: qsTr("The mail store is damaged"),
-            text: qsTr("Hyperbox could not read the mail store and did not change it. Keep a copy of the data folder, then try again. If the problem stays, copy the details and report it.")
+            text: qsTr("inlook could not read the mail store and did not change it. Keep a copy of the data folder, then try again. If the problem stays, copy the details and report it.")
         },
         tooNew: {
-            title: qsTr("A newer Hyperbox made this mail store"),
-            text: qsTr("This version of Hyperbox is older than the one that last opened your mail, so it cannot read the store. Install the newer version, then open Hyperbox again. Hyperbox did not change the store.")
+            title: qsTr("A newer inlook made this mail store"),
+            text: qsTr("This version of inlook is older than the one that last opened your mail, so it cannot read the store. Install the newer version, then open inlook again. inlook did not change the store.")
         },
         migrationFailed: {
-            title: qsTr("Hyperbox could not update the mail store"),
-            text: qsTr("This version of Hyperbox needs an update of the mail store, and the update stopped. Hyperbox deleted no mail. Try again. If the problem stays, copy the details and report it.")
+            title: qsTr("inlook could not update the mail store"),
+            text: qsTr("This version of inlook needs an update of the mail store, and the update stopped. inlook deleted no mail. Try again. If the problem stays, copy the details and report it.")
         },
         locked: {
             title: qsTr("Another program is using the mail store"),
-            text: qsTr("Hyperbox could not open the mail store because another program holds a lock on it, such as a second Hyperbox or a backup tool. Close that program, then try again.")
+            text: qsTr("inlook could not open the mail store because another program holds a lock on it, such as a second inlook or a backup tool. Close that program, then try again.")
         },
         other: {
-            title: qsTr("Hyperbox could not open the mail store"),
+            title: qsTr("inlook could not open the mail store"),
             text: qsTr("Make sure that the data folder exists, that you can write to it and that the disk has free space, then try again.")
         }
     })
@@ -64,7 +64,7 @@ Rectangle {
 
     // What "Copy details" puts on the clipboard, for a report.
     readonly property string details: [
-        qsTr("Hyperbox %1").arg(AppInfo.version),
+        qsTr("inlook %1").arg(AppInfo.version),
         qsTr("Problem: %1").arg(shown),
         qsTr("File: %1").arg(file),
         qsTr("Error: %1").arg(detail)

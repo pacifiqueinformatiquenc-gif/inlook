@@ -89,9 +89,9 @@ Item {
         cardWidth: 460
         title: root.preview ? qsTr("Import %1").arg(root.preview.name) : ""
         body: !root.preview ? ""
-            : root.preview.darkOnly ? qsTr("%1 with dark colors only. Hyperbox takes its colors, makes the light version from them and keeps text at AAA contrast.").arg(root.preview.kind)
-            : root.preview.lightOnly ? qsTr("%1 with light colors only. Hyperbox takes its colors, makes the dark version from them and keeps text at AAA contrast.").arg(root.preview.kind)
-            : qsTr("%1. Hyperbox takes its colors and keeps text at AAA contrast.").arg(root.preview.kind)
+            : root.preview.darkOnly ? qsTr("%1 with dark colors only. inlook takes its colors, makes the light version from them and keeps text at AAA contrast.").arg(root.preview.kind)
+            : root.preview.lightOnly ? qsTr("%1 with light colors only. inlook takes its colors, makes the dark version from them and keeps text at AAA contrast.").arg(root.preview.kind)
+            : qsTr("%1. inlook takes its colors and keeps text at AAA contrast.").arg(root.preview.kind)
         confirmText: root.below ? qsTr("Import and edit") : qsTr("Import and use")
         extraText: root.existing ? qsTr("Replace %1").arg(root.existing.name) : root.below ? qsTr("Only import") : ""
         onAccepted: root.save("", !root.below, root.below)
@@ -140,7 +140,7 @@ Item {
                 id: nameField
                 Layout.fillWidth: true
                 label: qsTr("Name")
-                hint: root.existing ? qsTr("A theme named %1 exists. Hyperbox adds this one as %2.").arg(root.existing.name).arg(nameField.text) : ""
+                hint: root.existing ? qsTr("A theme named %1 exists. inlook adds this one as %2.").arg(root.existing.name).arg(nameField.text) : ""
             },
             RowLayout {
                 spacing: 8
@@ -159,8 +159,8 @@ Item {
 
     Dialog {
         id: errorDialog
-        title: root.source === "file" ? qsTr("Hyperbox could not import this file") : qsTr("Hyperbox could not import the clipboard text")
-        body: root.error + " " + qsTr("Hyperbox can import its own themes and KDE, qt6ct, base16, base24, pywal, matugen and GTK 4 colors.")
+        title: root.source === "file" ? qsTr("inlook could not import this file") : qsTr("inlook could not import the clipboard text")
+        body: root.error + " " + qsTr("inlook can import its own themes and KDE, qt6ct, base16, base24, pywal, matugen and GTK 4 colors.")
         confirmText: root.source === "file" ? qsTr("Choose another file") : qsTr("Paste again")
         cancelText: qsTr("Close")
         onAccepted: root.start(root.source)

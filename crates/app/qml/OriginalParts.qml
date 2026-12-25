@@ -75,7 +75,7 @@ FocusScope {
                 list.push({ label: qsTr("Looks like"), value: info.damaged ? qsTr("Not a %1. The content does not match the type.").arg(kind.arg(info.format))
                                                                           : qsTr("A %1. The content matches the type.").arg(kind.arg(info.format)) })
         } else {
-            list.push({ label: qsTr("In Hyperbox"), value: qsTr("The reader shows this part.") })
+            list.push({ label: qsTr("In inlook"), value: qsTr("The reader shows this part.") })
         }
         return list
     }

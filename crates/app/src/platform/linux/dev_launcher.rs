@@ -1,6 +1,6 @@
 //! The launcher files of a dev profile (a debug build): the desktop entry, the D-Bus service file
 //! and the dev icon (the app icon with a "DEV" pill), under the profile's app ID. The desktop then
-//! shows the dev icon and the name "Hyperbox (Devel)" in the launcher and the taskbar, and never
+//! shows the dev icon and the name "inlook (Devel)" in the launcher and the taskbar, and never
 //! the release app's. Each start writes what changed, so the entry runs the build that started
 //! last. The release app writes nothing here: its package or the AppImage installs its files.
 

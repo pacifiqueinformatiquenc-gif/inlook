@@ -85,7 +85,7 @@ FocusScope {
         visible: root.none
         icon: "shield"
         title: qsTr("No authentication results")
-        body: qsTr("The server of this account did not add its checks to the message. Hyperbox shows only results that your own server added.")
+        body: qsTr("The server of this account did not add its checks to the message. inlook shows only results that your own server added.")
         actions: [{ label: qsTr("Show headers"), ghost: true }]
         onActionClicked: root.headersRequested()
     }

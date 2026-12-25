@@ -51,9 +51,9 @@ use hyperbox_graph::{
 use jiff::{SignedDuration, Timestamp};
 use rusqlite::{Connection, OpenFlags, OptionalExtension};
 
-const PROBE_CALENDAR: &str = "Hyperbox probe";
-const PROBE_TITLE: &str = "Hyperbox probe";
-const DELETE_ME: &str = "Hyperbox probe (delete me)";
+const PROBE_CALENDAR: &str = "inlook probe";
+const PROBE_TITLE: &str = "inlook probe";
+const DELETE_ME: &str = "inlook probe (delete me)";
 
 #[tokio::main]
 async fn main() {

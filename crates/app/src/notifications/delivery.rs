@@ -1075,7 +1075,7 @@ pub(super) async fn run<N, F>(
             request = requests.recv() => match request {
                 None => break,
                 Some(Request::StillRunning) => {
-                    state.show(Key::Background, Notice { title: "Hyperbox is still running".into(),
+                    state.show(Key::Background, Notice { title: "inlook is still running".into(),
                         body: "It keeps getting mail and sending from the Outbox. Quit from the menu to stop it.".into(), thread: None, event: None }).await;
                 }
                 Some(Request::AppUpdate { title, body, button }) => {
@@ -1249,7 +1249,7 @@ mod tests {
         let mut none = Delivery::<fake::Fake>::new(None);
         assert!(
             !none
-                .show(Key::Background, text("Hyperbox is still running"))
+                .show(Key::Background, text("inlook is still running"))
                 .await
         );
     }
@@ -1268,14 +1268,14 @@ mod tests {
         delivery.update_button = Some("Update now".into());
         assert!(
             delivery
-                .show(Key::AppUpdate, notice("Hyperbox 9.9.9 is available"))
+                .show(Key::AppUpdate, notice("inlook 9.9.9 is available"))
                 .await
         );
         // A package install has no button: the package manager takes the step.
         delivery.update_button = None;
         assert!(
             delivery
-                .show(Key::AppUpdate, notice("Hyperbox 9.9.9 is installed"))
+                .show(Key::AppUpdate, notice("inlook 9.9.9 is installed"))
                 .await
         );
         {

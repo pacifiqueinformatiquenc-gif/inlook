@@ -16,7 +16,7 @@ FocusScope {
     property bool cut: false
     property bool prose: false
     property bool wrap: false
-    // A script: the line "Hyperbox does not open files that can run programs." above it (S12).
+    // A script: the line "inlook does not open files that can run programs." above it (S12).
     property bool blocked: false
     readonly property string selectedText: body.selectedText
     readonly property int lineCount: text === "" ? 0 : text.replace(/\n$/, "").split("\n").length
@@ -91,7 +91,7 @@ FocusScope {
                             style: Theme.text.row
                             color: Theme.fgMuted
                             wrapMode: Text.WordWrap
-                            text: qsTr("Hyperbox does not open files that can run programs. You can save it.")
+                            text: qsTr("inlook does not open files that can run programs. You can save it.")
                         }
                     }
                 }

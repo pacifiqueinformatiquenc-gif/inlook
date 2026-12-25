@@ -644,7 +644,7 @@ FocusScope {
             }
             Group {
                 label: qsTr("Email texts")
-                hint: Object.values(root.draft.config.emails ?? {}).some(v => v) ? qsTr("Your own texts.") : qsTr("The confirmation, reminder and cancel emails use Hyperbox’s short texts.")
+                hint: Object.values(root.draft.config.emails ?? {}).some(v => v) ? qsTr("Your own texts.") : qsTr("The confirmation, reminder and cancel emails use inlook’s short texts.")
                 Button { id: editTexts; size: "sm"; text: qsTr("Edit texts"); onClicked: textsEdit.open() }
             }
             Popover {
@@ -659,7 +659,7 @@ FocusScope {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 12
-                    Label { Layout.fillWidth: true; style: Theme.text.caption; color: Theme.fgMuted; wrapMode: Text.WordWrap; text: qsTr("Empty uses Hyperbox’s text. You can use {invitee_name}, {event_time} and {location}.") }
+                    Label { Layout.fillWidth: true; style: Theme.text.caption; color: Theme.fgMuted; wrapMode: Text.WordWrap; text: qsTr("Empty uses inlook’s text. You can use {invitee_name}, {event_time} and {location}.") }
                     Repeater {
                         model: [["confirmation", qsTr("Confirmation")], ["reminder", qsTr("Reminder")], ["cancel", qsTr("Cancel")]]
                         delegate: BookingTextArea {

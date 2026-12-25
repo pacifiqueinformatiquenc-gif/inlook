@@ -424,7 +424,7 @@ impl AppHost {
         } = event.when
         else {
             return Err(Error::Invalid(
-                "Hyperbox can change the times of timed events only. Ask the person to change \
+                "inlook can change the times of timed events only. Ask the person to change \
                  an all-day event."
                     .into(),
             ));
@@ -818,7 +818,7 @@ impl Host for AppHost {
             result["note"] = json!(if pdf {
                 "The PDF has no text Hyperbox can read: it is a scan or it is locked."
             } else {
-                "Hyperbox gives the text of text types and PDFs only."
+                "inlook gives the text of text types and PDFs only."
             });
             return Ok(result);
         }
@@ -1195,7 +1195,7 @@ impl Host for AppHost {
                 .await?
         };
         Ok(Written {
-            result: json!({"event": found.map(|id| Id::Event(id).to_string()), "note": "Hyperbox adds it to the calendar now and to the server when the account is online."}),
+            result: json!({"event": found.map(|id| Id::Event(id).to_string()), "note": "inlook adds it to the calendar now and to the server when the account is online."}),
             undo: one_step(Step::EventDelete { calendar, uid }),
             title: Some(input.title.trim().to_owned()),
         })
@@ -1245,7 +1245,7 @@ impl Host for AppHost {
             Id::Event(n) => ("event", -1, n.to_string()),
             _ => {
                 return Err(Error::Invalid(
-                    "Hyperbox can show a thread, a draft or an event.".into(),
+                    "inlook can show a thread, a draft or an event.".into(),
                 ));
             }
         };

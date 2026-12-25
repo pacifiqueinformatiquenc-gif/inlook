@@ -279,7 +279,7 @@ impl SignInError {
                 file.display()
             ),
             SignInError::NotSetUp(ClientError::Unreadable { file, reason }) => format!(
-                "Hyperbox cannot read {} ({reason}). Fix the file, then try again.",
+                "inlook cannot read {} ({reason}). Fix the file, then try again.",
                 file.display()
             ),
             SignInError::BadClient(_) if issuer == Issuer::Fastmail => {
@@ -325,7 +325,7 @@ impl SignInError {
                 }
             },
             SignInError::Cancelled | SignInError::Replaced => "Sign-in cancelled.".into(),
-            SignInError::Keyring(_) => "Hyperbox keeps your password in the system keyring, but \
+            SignInError::Keyring(_) => "inlook keeps your password in the system keyring, but \
                                         no keyring is running. Start one, for example GNOME \
                                         Keyring or KeePassXC."
                 .into(),
@@ -334,7 +334,7 @@ impl SignInError {
             }
             // Microsoft's "Need admin approval": the contract's text for it.
             SignInError::Failed(Error::Blocked { reason, .. }) => reason.to_string(),
-            SignInError::Failed(_) => "Hyperbox could not finish the sign-in. Try again.".into(),
+            SignInError::Failed(_) => "inlook could not finish the sign-in. Try again.".into(),
         }
     }
 
@@ -420,7 +420,7 @@ impl Service {
                 // `browser_issuer` gives no Fastmail yet: its sign-in waits for its artboard.
                 Issuer::Fastmail => {
                     return Err(SignInError::Failed(Error::Invalid(
-                        "Hyperbox cannot sign in to Fastmail in the browser yet.".into(),
+                        "inlook cannot sign in to Fastmail in the browser yet.".into(),
                     )));
                 }
             };

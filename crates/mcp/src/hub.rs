@@ -293,7 +293,7 @@ impl<H: Host> Hub<H> {
                 }
                 if a.str("scope")?.is_some_and(|s| s != "this") {
                     return refuse(
-                        "Hyperbox can change only this occurrence for now (scope: this). \
+                        "inlook can change only this occurrence for now (scope: this). \
                          The person can change the series in Hyperbox.",
                     );
                 }

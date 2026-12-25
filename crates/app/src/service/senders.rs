@@ -202,7 +202,7 @@ impl Service {
         let secrets = self
             .secrets
             .clone()
-            .ok_or_else(|| Error::Storage("Hyperbox has no keyring here.".into()))?;
+            .ok_or_else(|| Error::Storage("inlook has no keyring here.".into()))?;
         if let Some(key) = secrets
             .load(INSTALL_SECRETS, SecretKind::ImageHostKey)
             .await?
@@ -211,7 +211,7 @@ impl Service {
         }
         let mut bytes = [0u8; 32];
         getrandom::fill(&mut bytes)
-            .map_err(|_| Error::Storage("Hyperbox could not make a key.".into()))?;
+            .map_err(|_| Error::Storage("inlook could not make a key.".into()))?;
         let key = format!(
             "hbi_{}",
             base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(bytes)

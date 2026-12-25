@@ -22,7 +22,7 @@ QtObject {
 
     function store(category) {
         const s = stores[category]
-        if (!s) throw new Error("Hyperbox has no settings named " + category + ".")
+        if (!s) throw new Error("inlook has no settings named " + category + ".")
         return s
     }
     // A declared property is the live value; any other key is read from the file's cache.
@@ -54,7 +54,7 @@ QtObject {
             Themes.reload()
             return {}
         }
-        throw new Error("Hyperbox cannot do " + op + " in the window.")
+        throw new Error("inlook cannot do " + op + " in the window.")
     }
 
     readonly property Connections _requests: Connections {

@@ -1082,7 +1082,7 @@ T.Control {
             readonly property var line: ({
                 offline: ["wifi-off", qsTr("This message is not on this computer yet. Connect to the internet to read it."), ""],
                 failed: ["alert", qsTr("This message did not download."), qsTr("Try again")],
-                busy: ["clock", qsTr("%1 asked Hyperbox to wait. The message downloads at %2.").arg(root.bodyProvider)
+                busy: ["clock", qsTr("%1 asked inlook to wait. The message downloads at %2.").arg(root.bodyProvider)
                     .arg(new Date(root.bodyRetryAt).toLocaleTimeString(Format.locale, Locale.ShortFormat)), ""],
                 deleted: ["trash", qsTr("This message was deleted on the server."), ""]
             })[root.bodyState] ?? null

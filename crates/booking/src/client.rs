@@ -500,7 +500,7 @@ fn message_body(message: &str) -> Value {
 fn to_json(value: &impl Serialize) -> Result<Value> {
     serde_json::to_value(value).map_err(|_| {
         Failure::new(Error::Invalid(
-            "Hyperbox could not write this booking change.".into(),
+            "inlook could not write this booking change.".into(),
         ))
     })
 }

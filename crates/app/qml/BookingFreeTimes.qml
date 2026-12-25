@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import Hyperbox
 import Hyperbox.Ui
 
-// "How Hyperbox finds your free times" (artboard BookAppSetupCalendars): one day, each account's
+// "How inlook finds your free times" (artboard BookAppSetupCalendars): one day, each account's
 // busy times from this computer's calendars, merged into one "Free to book" bar. Turning a
 // calendar off fades its busy times out, and its time opens up (nothing slides). Times are
 // placed along the day, as the calendar grid places events.

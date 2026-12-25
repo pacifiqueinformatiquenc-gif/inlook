@@ -185,13 +185,13 @@ ColumnLayout {
         switch (c.kind) {
         case "notVouched":
             return { slim: true, icon: "shield-off", tone: "warning",
-                     text: qsTr("Hyperbox cannot confirm that this invitation is from its organizer."),
+                     text: qsTr("inlook cannot confirm that this invitation is from its organizer."),
                      sub: qsTr("Your calendar is not changed. The invitation file is under the message.") }
         case "notInvited":
             return { slim: true, icon: "info", text: qsTr("This invitation is for other people. You are not a guest."),
                      sub: qsTr("Your calendar is not changed.") }
         case "unusable":
-            return { slim: true, icon: "info", text: qsTr("Hyperbox cannot read this invitation."),
+            return { slim: true, icon: "info", text: qsTr("inlook cannot read this invitation."),
                      sub: qsTr("The invitation file is under the message.") }
         }
         const start = c.allDay ? new Date(c.startDate + "T00:00:00") : new Date(c.startMs)

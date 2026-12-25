@@ -353,7 +353,7 @@ fn ours(entry: &str, path: &str) -> bool {
 }
 
 /// The installed desktop entry, with each `Exec=hyperbox` naming the program, and the profile's
-/// icon. A dev profile's name says which profile it is ("Hyperbox (Devel)").
+/// icon. A dev profile's name says which profile it is ("inlook (Devel)").
 ///
 /// A launcher that ignores `DBusActivatable` runs `Exec`. Starting the AppImage (mount, load,
 /// find the running Hyperbox, hand over) takes seconds, so `Exec` asks the running Hyperbox over

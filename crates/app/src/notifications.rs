@@ -118,12 +118,12 @@ impl Preferences {
     }
 }
 
-/// `hyperbox --test-notification`: one notification titled "Hyperbox test" through the
+/// `hyperbox --test-notification`: one notification titled "inlook test" through the
 /// same notifier as new mail, to check the desktop shows Hyperbox's notifications.
 pub fn send_test_notification() -> i32 {
     let platform = crate::platform::current();
     platform.prepare_process();
-    match notify_once("Hyperbox test", "Desktop notifications work.") {
+    match notify_once("inlook test", "Desktop notifications work.") {
         Ok(sent) => {
             println!("Sent a test notification ({sent}).");
             std::thread::sleep(platform.notification_linger());

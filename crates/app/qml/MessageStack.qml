@@ -14,7 +14,7 @@ ColumnLayout {
     // ThreadReader's messages (view::MessageView), oldest first.
     property var messages: []
     property real accountId: -1
-    // Who answers for the thread's server, in "Gmail asked Hyperbox to wait." (the account name
+    // Who answers for the thread's server, in "Gmail asked inlook to wait." (the account name
     // for IMAP).
     property string provider: "Gmail"
     property bool gravatar: false

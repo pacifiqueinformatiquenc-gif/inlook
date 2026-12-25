@@ -27,9 +27,9 @@ pub fn read(bytes: Vec<u8>) -> Result<Picked, &'static str> {
     } else {
         return Err("Use a PNG, JPEG or GIF image for the logo.");
     };
-    let (width, height) = size.ok_or("Hyperbox could not read this image.")?;
+    let (width, height) = size.ok_or("inlook could not read this image.")?;
     if width == 0 || height == 0 {
-        return Err("Hyperbox could not read this image.");
+        return Err("inlook could not read this image.");
     }
     if width > 2048 || height > 2048 {
         return Err("The logo is too large. Use an image of at most 2048 px on each side.");

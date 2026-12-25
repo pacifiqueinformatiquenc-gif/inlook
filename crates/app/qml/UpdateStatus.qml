@@ -49,52 +49,52 @@ RowLayout {
         const v = version
         switch (status) {
         case "unsupported":
-            return { icon: "info", title: qsTr("This copy was built from source"), caption: qsTr("Hyperbox cannot update it. Use"), code: true, slot: "" }
+            return { icon: "info", title: qsTr("This copy was built from source"), caption: qsTr("inlook cannot update it. Use"), code: true, slot: "" }
         case "checking":
         case "idle":
             if (source.lastCheckFailed && status === "idle")
                 return { icon: "info", title: qsTr("Up to date as of %1").arg(Format.displayTime(Math.floor(source.lastChecked / 1000))),
-                         caption: source.nextCheck > 0 ? qsTr("The last check did not finish. Hyperbox tries again at %1.").arg(clock(source.nextCheck))
+                         caption: source.nextCheck > 0 ? qsTr("The last check did not finish. inlook tries again at %1.").arg(clock(source.nextCheck))
                                                        : qsTr("The last check did not finish."), slot: "check" }
-            return { icon: "check", title: qsTr("Hyperbox is up to date"), caption: checked(), slot: "check" }
+            return { icon: "check", title: qsTr("inlook is up to date"), caption: checked(), slot: "check" }
         case "checkOff":
             return { icon: "info", title: qsTr("Automatic checks are off"),
                      caption: source.lastChecked > 0 ? qsTr("Last checked %1").arg(Format.displayTime(Math.floor(source.lastChecked / 1000))) : qsTr("Not checked yet"), slot: "check" }
         case "offline":
-            return { icon: "wifi-off", title: qsTr("You are offline"), caption: qsTr("Hyperbox checks when you are back online."), slot: "check" }
+            return { icon: "wifi-off", title: qsTr("You are offline"), caption: qsTr("inlook checks when you are back online."), slot: "check" }
         case "failed":
-            return { icon: "alert", tone: "warning", title: qsTr("Hyperbox could not check for updates"),
-                     caption: source.nextCheck > 0 ? qsTr("GitHub did not answer. Hyperbox tries again at %1.").arg(clock(source.nextCheck))
+            return { icon: "alert", tone: "warning", title: qsTr("inlook could not check for updates"),
+                     caption: source.nextCheck > 0 ? qsTr("GitHub did not answer. inlook tries again at %1.").arg(clock(source.nextCheck))
                                                    : qsTr("GitHub did not answer."), slot: "check" }
         case "downloading": {
             const size = source.newSize
             const amount = size > 0 ? qsTr("%1 of %2 MB").arg(megabytes(size * source.progress)).arg(megabytes(size)) : ""
-            return { icon: "download", title: qsTr("Downloading Hyperbox %1").arg(v),
+            return { icon: "download", title: qsTr("Downloading inlook %1").arg(v),
                      caption: flow.offline ? (amount ? qsTr("%1 · continues when you are back online").arg(amount) : qsTr("Continues when you are back online")) : amount,
                      paused: flow.offline, slot: "bar" }
         }
         case "available":
             if (packaged) {
                 const p = source
-                return { dot: true, title: qsTr("Hyperbox %1 is available").arg(v),
+                return { dot: true, title: qsTr("inlook %1 is available").arg(v),
                          caption: p.explanation !== "" ? p.explanation : p.command !== "" ? qsTr("Update it with your package manager:") : qsTr("Update it with your package manager."),
                          slot: p.explanation === "" && p.command !== "" ? "command" : "notes" }
             }
-            return { dot: true, title: qsTr("Hyperbox %1 is available").arg(v),
+            return { dot: true, title: qsTr("inlook %1 is available").arg(v),
                      caption: [source.released !== "" ? qsTr("Released %1").arg(Qt.locale().toString(new Date(source.released), "d MMMM yyyy")) : "",
                                source.newSize > 0 ? qsTr("%1 MB to download").arg(megabytes(source.newSize)) : ""].filter(t => t).join(" · "),
                      slot: "update" }
         case "ready":
-            return { dot: true, title: qsTr("Hyperbox %1 is ready").arg(v),
+            return { dot: true, title: qsTr("inlook %1 is ready").arg(v),
                      caption: source.installsOnQuit ? qsTr("It installs when you quit. Restart now to use it.") : qsTr("It installs when you press Restart to update."),
                      slot: "restart" }
         case "installed":
-            return { dot: true, title: qsTr("Hyperbox %1 is installed").arg(v), caption: qsTr("Restart Hyperbox to use it."), slot: "restart" }
+            return { dot: true, title: qsTr("inlook %1 is installed").arg(v), caption: qsTr("Restart inlook to use it."), slot: "restart" }
         case "restarting":
-            return { dot: true, title: qsTr("Restarting Hyperbox"), caption: qsTr("Opens again in a few seconds."), slot: "restart" }
+            return { dot: true, title: qsTr("Restarting inlook"), caption: qsTr("Opens again in a few seconds."), slot: "restart" }
         case "installFailed":
-            return { icon: "alert", tone: "danger", title: qsTr("Hyperbox %1 did not install").arg(flow.prefs.restartVersion),
-                     caption: qsTr("Hyperbox keeps %1 for now and tries again when you quit.").arg(flow.version), slot: "restart" }
+            return { icon: "alert", tone: "danger", title: qsTr("inlook %1 did not install").arg(flow.prefs.restartVersion),
+                     caption: qsTr("inlook keeps %1 for now and tries again when you quit.").arg(flow.version), slot: "restart" }
         }
         return { icon: "check", title: "", caption: "", slot: "" }
     }
@@ -177,7 +177,7 @@ RowLayout {
         activeFocusOnTab: false
         opacity: root.contentOpacity
         Accessible.role: Accessible.StatusBar
-        Accessible.name: root.status === "restarting" ? qsTr("Restarting Hyperbox") : root.shown.title + ". " + root.shown.caption
+        Accessible.name: root.status === "restarting" ? qsTr("Restarting inlook") : root.shown.title + ". " + root.shown.caption
 
         RowLayout {
             id: statusRow

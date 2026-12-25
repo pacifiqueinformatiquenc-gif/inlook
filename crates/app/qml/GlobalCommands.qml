@@ -30,9 +30,9 @@ Item {
         if (u.status === "unsupported") return []
         const version = u.newVersion
         if (u.menuAction === "restart")
-            return [{ id: "update", label: qsTr("Restart to update"), hint: (u.status === "installed" ? qsTr("Hyperbox %1 is installed") : qsTr("Hyperbox %1 is ready")).arg(version), icon: "download", run: () => u.restart() }]
+            return [{ id: "update", label: qsTr("Restart to update"), hint: (u.status === "installed" ? qsTr("inlook %1 is installed") : qsTr("inlook %1 is ready")).arg(version), icon: "download", run: () => u.restart() }]
         if (u.menuAction === "update")
-            return [{ id: "update", label: qsTr("Update now"), hint: qsTr("Hyperbox %1 is available").arg(version), icon: "download", run: () => u.aboutRequested("updateNow") }]
+            return [{ id: "update", label: qsTr("Update now"), hint: qsTr("inlook %1 is available").arg(version), icon: "download", run: () => u.aboutRequested("updateNow") }]
         if (["idle", "failed", "checkOff", "available"].includes(u.status))
             return [{ id: "update", label: qsTr("Check for updates"), hint: qsTr("Opens Settings › About"), icon: "refresh", run: () => u.aboutRequested("check") }]
         return []

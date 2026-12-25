@@ -1044,7 +1044,7 @@ impl Graph {
             Listed::Found(id) => Ok(Some(id)),
             Listed::Missing => Ok(None),
             Listed::Limit => Err(error::rejected(
-                "Hyperbox cannot find this event in Outlook. Refresh the calendar, then try again.",
+                "inlook cannot find this event in Outlook. Refresh the calendar, then try again.",
             )),
         }
     }

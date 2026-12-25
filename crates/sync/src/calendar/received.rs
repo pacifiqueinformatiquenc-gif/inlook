@@ -55,7 +55,7 @@ pub(super) async fn send(
         Scheduling::Imip => {}
         Scheduling::None => {
             return Err(Error::Server {
-                message: "Hyperbox does not know yet who sends this calendar's invitations.".into(),
+                message: "inlook does not know yet who sends this calendar's invitations.".into(),
                 retry_after: None,
             });
         }
@@ -139,7 +139,7 @@ async fn not_written(
 
 /// The queued message. Hyperbox wrote it, so text it cannot read is refused for good.
 fn message(method: ItipMethod, ics: &str) -> Result<Object> {
-    let unusable = || Error::Rejected("Hyperbox cannot read this invitation.".into());
+    let unusable = || Error::Rejected("inlook cannot read this invitation.".into());
     let mut message = itip::read(ics.as_bytes(), FLOATING).map_err(|_| unusable())?;
     if message.method != method_of(method) || message.objects.len() != 1 {
         return Err(unusable());
@@ -174,7 +174,7 @@ fn next(
     own: &str,
     now_ms: i64,
 ) -> Result<Next> {
-    let unwritable = || Error::Rejected("Hyperbox cannot write this event.".into());
+    let unwritable = || Error::Rejected("inlook cannot write this event.".into());
     let parsed = match copy {
         Some(copy) => Some(object::parsed(copy).ok_or_else(unwritable)?),
         None => None,

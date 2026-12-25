@@ -8,3 +8,6 @@ services/booking/web/dev/shots/
 .wrangler/
 /dist/
 aqtinstall.log
+
+# inlook: work files (translations, build logs, cross toolchain notes)
+i18n-work/

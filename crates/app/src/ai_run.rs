@@ -203,7 +203,7 @@ async fn run<T: Threading + 'static, R>(spec: Spec<T, R>, tell: &Tell<T>) -> Res
     let name = spec.backend.name();
     let folder = if spec.tools {
         Some(run_folder().map_err(|_| {
-            tell.line("Hyperbox could not make the run's folder.".into());
+            tell.line("inlook could not make the run's folder.".into());
             AiError::Failed(FailKind::CouldNotStart)
         })?)
     } else {
@@ -279,7 +279,7 @@ pub fn error_text(backend: &str, error: &AiError, thing: &str) -> String {
     match error {
         AiError::NotInstalled => {
             format!(
-                "Hyperbox cannot start {backend}. Install it, or correct its command in Settings › AI."
+                "inlook cannot start {backend}. Install it, or correct its command in Settings › AI."
             )
         }
         AiError::NotSignedIn => {

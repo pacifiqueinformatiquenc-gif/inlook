@@ -171,7 +171,7 @@ T.Control {
     Tooltip {
         visible: text !== "" && (root.hovered || root.visualFocus)
         text: root.offline ? qsTr("Connect to the internet to download this file.")
-            : root.runsCode ? qsTr("Hyperbox does not open files that can run programs.") : ""
+            : root.runsCode ? qsTr("inlook does not open files that can run programs.") : ""
     }
 
     contentItem: RowLayout {

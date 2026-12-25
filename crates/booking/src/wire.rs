@@ -145,7 +145,7 @@ impl HttpWire {
             .await
             .map_err(|e| match e {
                 Transport::Invalid(_) => Failure::new(hyperbox_core::contract::Error::Rejected(
-                    "Hyperbox could not make this booking request.".into(),
+                    "inlook could not make this booking request.".into(),
                 )),
                 Transport::Offline(_) | Transport::Cut { .. } => Failure::unreachable(),
             })?;

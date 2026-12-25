@@ -485,10 +485,10 @@ async fn exchange(
                     "Allow calendar access to see your events in Hyperbox.".into()
                 }
                 _ if profile.issuer == IssuerId::Google => {
-                    "Hyperbox needs access to Gmail: sign in again and allow it".into()
+                    "inlook needs access to Gmail: sign in again and allow it".into()
                 }
                 _ => format!(
-                    "Hyperbox needs access to your {} mail: sign in again and allow it",
+                    "inlook needs access to your {} mail: sign in again and allow it",
                     profile.name
                 ),
             };
@@ -503,7 +503,7 @@ async fn exchange(
             })
         {
             return Err(SignInFailure::NotGranted(format!(
-                "Hyperbox needs your verified {} email address.",
+                "inlook needs your verified {} email address.",
                 profile.name
             )));
         }
@@ -517,7 +517,7 @@ async fn exchange(
                 .and_then(|t| id_token::email(t, &oauth.client.id))
                 .ok_or_else(|| {
                     SignInFailure::Refused(format!(
-                        "Hyperbox needs the email address of your {} account.",
+                        "inlook needs the email address of your {} account.",
                         profile.name
                     ))
                 })?,

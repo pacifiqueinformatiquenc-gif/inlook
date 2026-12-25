@@ -132,7 +132,7 @@ fn mail_handler() -> Option<(String, bool)> {
 /// the person to confirm the change.
 pub fn make_mail_handler() -> Result<(), String> {
     if !in_bundle() {
-        return Err("Hyperbox runs outside an app bundle".into());
+        return Err("inlook runs outside an app bundle".into());
     }
     let (done, result) = mpsc::channel::<Option<String>>();
     let answered = RcBlock::new(move |error: *mut NSError| {

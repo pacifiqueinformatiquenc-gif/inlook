@@ -884,7 +884,7 @@ pub trait CalendarSource: Send + Sync {
 }
 
 fn not_writable() -> super::Error {
-    super::Error::Rejected("Hyperbox cannot change events of this calendar yet.".into())
+    super::Error::Rejected("inlook cannot change events of this calendar yet.".into())
 }
 
 #[cfg(test)]

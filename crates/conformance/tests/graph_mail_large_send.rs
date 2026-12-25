@@ -396,7 +396,7 @@ async fn a_retry_removes_only_a_draft_never_a_sent_item() {
             let mut state = fake.state();
             state.folders.push(FakeFolder {
                 hidden: true,
-                ..FakeFolder::new("f-hidden", "Hyperbox outgoing", None)
+                ..FakeFolder::new("f-hidden", "inlook outgoing", None)
             });
             let json = json!({
                 "id": "taken-1",

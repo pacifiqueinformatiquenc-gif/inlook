@@ -117,10 +117,10 @@ SettingsPage {
                 visible: !root.loading && root.problem !== ""
                 status: "warning"
                 title: root.problem === "paused" ? qsTr("Booking is paused")
-                    : root.problem === "calError" ? qsTr("Hyperbox cannot check your %1 calendar").arg(root.brokenAccount?.name ?? root.broken?.account ?? "")
+                    : root.problem === "calError" ? qsTr("inlook cannot check your %1 calendar").arg(root.brokenAccount?.name ?? root.broken?.account ?? "")
                     : root.problem === "offline" ? qsTr("You are offline")
                     : root.problem === "auth" ? qsTr("Booking needs you to sign in again")
-                    : qsTr("Hyperbox cannot reach the booking service")
+                    : qsTr("inlook cannot reach the booking service")
                 description: root.problem === "paused" ? root.pausedText()
                     : root.problem === "calError" ? qsTr("New bookings wait for your OK until you sign in again.")
                     : root.problem === "offline" ? qsTr("Your link still works. Changes upload when you are online.")
@@ -364,7 +364,7 @@ SettingsPage {
     SettingGroup {
         visible: !root.loading
         title: qsTr("Calendars")
-        subtitle: qsTr("Hyperbox never offers times that are busy in these calendars.")
+        subtitle: qsTr("inlook never offers times that are busy in these calendars.")
         SettingCard {
             Repeater {
                 model: BookingKit.connections
@@ -378,7 +378,7 @@ SettingsPage {
                     objectName: "bookingChangeCalendars"
                     title: account?.name ?? modelData.account
                     status: failed ? "danger" : ""
-                    description: failed ? qsTr("Sign-in expired, so Hyperbox cannot see busy times.")
+                    description: failed ? qsTr("Sign-in expired, so inlook cannot see busy times.")
                         : (all === 1 ? qsTr("%1 of 1 calendar").arg(on) : qsTr("%1 of %2 calendars").arg(on).arg(all)) + " · "
                             + (modelData.kind === "google" ? qsTr("Google sign-in") : qsTr("password"))
                     clickable: true
@@ -446,7 +446,7 @@ SettingsPage {
         SettingCard {
             SettingRow {
                 title: qsTr("Booking link")
-                description: qsTr("The link stops working, and Hyperbox removes its calendar access.")
+                description: qsTr("The link stops working, and inlook removes its calendar access.")
                 Button {
                     objectName: "bookingTurnOff"
                     variant: "danger"

@@ -46,7 +46,7 @@ ColumnLayout {
             { key: "delete", name: qsTr("Delete events"), ask: qsTr("Asks you if it has guests") },
             { key: "answer", name: qsTr("Answer invitations"), ask: qsTr("Asks you") },
             { key: "invite", name: qsTr("Invite people"), ask: qsTr("Asks you") }] },
-        { key: "app", name: qsTr("Hyperbox"), base: "", app: true, actions: [
+        { key: "app", name: qsTr("inlook"), base: "", app: true, actions: [
             { key: "appearance", name: qsTr("Appearance and themes") },
             { key: "compose", name: qsTr("Compose, mail list and snippets") },
             { key: "privacy", name: qsTr("Privacy and notifications") }] }

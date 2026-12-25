@@ -123,7 +123,7 @@ impl CalendarSource for Graph {
         Box::pin(async move {
             if calendar != self.primary_id().await.map_err(|e| self.contract(e))? {
                 return Err(contract::Error::Rejected(
-                    "Hyperbox reads only the primary Outlook calendar".into(),
+                    "inlook reads only the primary Outlook calendar".into(),
                 ));
             }
             self.read(window, cursor)
@@ -439,7 +439,7 @@ impl Graph {
         let _ = self.primary_id.set(primary.id.clone());
         if primary.id != calendar {
             return Err(Error::Rejected(
-                "Hyperbox changes only the primary Outlook calendar".into(),
+                "inlook changes only the primary Outlook calendar".into(),
             ));
         }
         if !primary.can_edit {

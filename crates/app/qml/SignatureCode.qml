@@ -58,7 +58,7 @@ Rectangle {
                 color: Theme.fgMuted
                 wrapMode: Text.WordWrap
                 textFormat: Text.StyledText
-                text: qsTr("Hyperbox edits the parts marked %1. If you change the HTML, it becomes your own and the design tools stop.")
+                text: qsTr("inlook edits the parts marked %1. If you change the HTML, it becomes your own and the design tools stop.")
                     .arg("<font face=\"" + Theme.fontMono + "\">data-hb</font>")
             }
         }
@@ -113,7 +113,7 @@ Rectangle {
                 style: Theme.text.caption
                 color: Theme.fgMuted
                 wrapMode: Text.WordWrap
-                text: qsTr("When you send, Hyperbox removes scripts, forms and remote fonts.")
+                text: qsTr("When you send, inlook removes scripts, forms and remote fonts.")
             }
         }
     }

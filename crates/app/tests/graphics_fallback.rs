@@ -96,7 +96,7 @@ fn failed_graphics_start_again_in_software() {
         || !data.join("launcher.sock").exists()
     {
         if let Some(status) = app.0.try_wait().unwrap() {
-            panic!("Hyperbox ended: {status}\n{}", output());
+            panic!("inlook ended: {status}\n{}", output());
         }
         assert!(Instant::now() < deadline, "no new start\n{}", output());
         sleep(Duration::from_millis(20));
@@ -105,6 +105,6 @@ fn failed_graphics_start_again_in_software() {
     // It keeps running: a second failure would end it or start it again.
     sleep(Duration::from_secs(2));
     let status = app.0.try_wait().unwrap();
-    assert!(status.is_none(), "Hyperbox ended: {status:?}\n{}", output());
+    assert!(status.is_none(), "inlook ended: {status:?}\n{}", output());
     assert_eq!(output().matches("starts again").count(), 1, "{}", output());
 }

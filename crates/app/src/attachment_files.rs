@@ -956,7 +956,7 @@ pub(crate) fn error_text(e: &Error, name: &str) -> String {
                 format!("Could not save {name}.")
             }
         }
-        _ => "Hyperbox could not get the file.".into(),
+        _ => "inlook could not get the file.".into(),
     }
 }
 

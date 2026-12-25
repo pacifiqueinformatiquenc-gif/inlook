@@ -293,7 +293,7 @@ impl Backends {
     ) -> Result<Arc<dyn MailSubmission>> {
         let graph = self
             .graph(account, Arc::clone(&tokens))
-            .map_err(|e| Error::Invalid(format!("Hyperbox cannot send through Microsoft: {e}")))?;
+            .map_err(|e| Error::Invalid(format!("inlook cannot send through Microsoft: {e}")))?;
         let smtp_off = lock(&self.smtp_off).entry(account.id).or_default().clone();
         Ok(Arc::new(FallbackSubmission {
             primary: smtp,
@@ -594,7 +594,7 @@ fn graph_resource(account: &Account) -> &'static Resource {
 }
 
 fn graph_failed(error: Error) -> Error {
-    Error::Invalid(format!("Hyperbox cannot open Microsoft mail: {error}"))
+    Error::Invalid(format!("inlook cannot open Microsoft mail: {error}"))
 }
 
 /// What an Account record asks for, before anything is made.
@@ -809,11 +809,11 @@ impl SignIn {
                 Some(Issuer::Microsoft) => Ok(Self::Microsoft),
                 Some(Issuer::Fastmail) => Ok(Self::Fastmail),
                 None => Err(Error::Invalid(
-                    "Hyperbox cannot sign in to this account yet.".into(),
+                    "inlook cannot sign in to this account yet.".into(),
                 )),
             },
             _ => Err(Error::Invalid(
-                "Hyperbox cannot sign in to this account yet.".into(),
+                "inlook cannot sign in to this account yet.".into(),
             )),
         }
     }

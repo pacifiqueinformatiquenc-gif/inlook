@@ -32,7 +32,7 @@ use crate::send::{MAX_REQUEST, ServerKept};
 use crate::split::{Part, Split};
 
 /// The hidden folder of the drafts being sent.
-const FOLDER: &str = "Hyperbox outgoing";
+const FOLDER: &str = "inlook outgoing";
 /// Bytes per `PUT` of an upload session: under Microsoft's 4 MB per request
 /// (outlook-large-attachments, checked 2026-11-20), and a multiple of 320 KiB, as Microsoft asks
 /// for the upload sessions of OneDrive.

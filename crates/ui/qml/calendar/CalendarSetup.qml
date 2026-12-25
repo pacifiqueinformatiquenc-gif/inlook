@@ -189,7 +189,7 @@ OnboardPage {
         : qsTr("Add your Google calendar")
     readonly property string startBody: !alone
         ? qsTr("See and manage your events next to your mail, and let people book time with you.")
-        : caldav ? qsTr("%1. Hyperbox signs in with your mail password.").arg(account.address)
+        : caldav ? qsTr("%1. inlook signs in with your mail password.").arg(account.address)
         : qsTr("%1. Its events show next to your other calendars.").arg(account?.address ?? "")
     readonly property string calendarlessBody: {
         const names = calendarless.length > 1
@@ -207,7 +207,7 @@ OnboardPage {
         scopedAccount.calendarless ? qsTr("%1 does not share its calendar with mail apps.").arg(scopedAccount.provider || scopedAccount.name) : ""] : []
     readonly property var copy: ({
         start: [startTitle, startBody],
-        waiting: [qsTr("Continue in your browser"), qsTr("Allow Hyperbox to see your calendar, then come back.")],
+        waiting: [qsTr("Continue in your browser"), qsTr("Allow inlook to see your calendar, then come back.")],
         connecting: [qsTr("Getting your events"), qsTr("This takes a few seconds.")],
         syncing: [qsTr("Getting your events"), qsTr("This takes a few seconds.")],
         done: [qsTr("Your calendar is ready"),
@@ -215,7 +215,7 @@ OnboardPage {
                                            : qsTr("Your Google events are here.")],
         password: [qsTr("%1 needs an app password").arg(provider),
                    qsTr("Your mail password does not open the calendar. Make an app password with calendar access in your %1 settings.").arg(provider)],
-        none: [qsTr("No calendar found"), qsTr("Hyperbox did not find a calendar for %1.").arg(account?.address ?? "")],
+        none: [qsTr("No calendar found"), qsTr("inlook did not find a calendar for %1.").arg(account?.address ?? "")],
         failed: [startTitle, account ? noticeFor(account.key).message ?? "" : ""],
         wrongAccount: [qsTr("That is a different Google account"),
                        many ? qsTr("You chose %1 for %2. On the Google page, choose %3.").arg(chosenAddress)
@@ -224,7 +224,7 @@ OnboardPage {
         denied: [qsTr("Google did not allow access"),
                  many ? qsTr("Allow calendar access on the Google page, or connect another account.")
                       : qsTr("Allow calendar access on the Google page.")],
-        offline: [startTitle, qsTr("Hyperbox is offline. Connect to the internet to continue.")]
+        offline: [startTitle, qsTr("inlook is offline. Connect to the internet to continue.")]
     })
 
     readonly property var words: empty ? [scopedCopy[0] ?? qsTr("Your accounts have no calendar"), scopedCopy[1] ?? calendarlessBody]

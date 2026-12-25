@@ -85,7 +85,7 @@ fn write(dir: &Path, system: &str, info: &PanicHookInfo) -> io::Result<PathBuf> 
                 }
             }
             let report = format!(
-                "Hyperbox crash report\n\
+                "inlook crash report\n\
                  time: {}\n\
                  {system}\
                  thread: {}\n\
@@ -165,7 +165,7 @@ pub fn note_earlier(dir: &Path) {
     let new = new_since(&reports, noted.trim());
     if let Some(newest) = new.last() {
         log::warn!(
-            "Hyperbox stopped or had a panic since the last start: {} new crash report(s), the newest is {}",
+            "inlook stopped or had a panic since the last start: {} new crash report(s), the newest is {}",
             new.len(),
             dir.join(newest).display()
         );

@@ -111,7 +111,7 @@ pub(crate) fn answer(
             object: object.clone(),
         };
         let ics = itip::message(&request_target, stamp).ok_or_else(|| {
-            Error::Rejected("Hyperbox cannot write an answer to this invitation.".into())
+            Error::Rejected("inlook cannot write an answer to this invitation.".into())
         })?;
         let stored = s
             .store

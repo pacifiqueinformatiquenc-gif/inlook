@@ -184,7 +184,7 @@ impl qobject::SystemSetup {
     fn make_default_mail(self: Pin<&mut Self>) {
         self.read_after(|| {
             if let Err(reason) = system::make_mail_handler() {
-                log::warn!("Hyperbox is not the default email app: {reason}");
+                log::warn!("inlook is not the default email app: {reason}");
             }
         });
     }

@@ -115,7 +115,7 @@ AppFrame {
         id: draftRetention
         objectName: "mailWorkspaceDraftError"
         property int requestReason: Qt.TabFocusReason
-        title: qsTr("Hyperbox could not keep this draft")
+        title: qsTr("inlook could not keep this draft")
         body: qsTr("Your draft is still open. Check the sending account and available storage, then try again.")
         cancelText: qsTr("Keep editing")
         confirmText: qsTr("Retry and switch")
@@ -1080,7 +1080,7 @@ AppFrame {
         }
     }
 
-    // The width class (the Hyperbox UI README "Layout"): expanded from width-expanded
+    // The width class (the inlook UI README "Layout"): expanded from width-expanded
     // (the sidebar docks), medium from width-medium (the rail, the list and the reader; the
     // sidebar opens over the list), compact below it (one page at a time: the nav stack).
     // The window's width: Main.qml puts the shell beside the rail.
@@ -1125,7 +1125,7 @@ AppFrame {
     onCompactChanged: arrange()
     onPagedChanged: arrange()
     // The page after a change of class or layout. The thread page only for a thread the person
-    // opened, not for one that Hyperbox opened by itself.
+    // opened, not for one that inlook opened by itself.
     function arrange() {
         stackMotion.stop()
         if (compact && overlay.opened) {
@@ -1353,7 +1353,7 @@ AppFrame {
         onActivated: navigation.back()
     }
 
-    // Push and pop (the Hyperbox UI README "Layout"): stills of the two pages move over the
+    // Push and pop (the inlook UI README "Layout"): stills of the two pages move over the
     // canvas while the real pages already sit in place under them. Push: the new page comes in
     // from push-offset at full opacity, over the old one that moves left and fades. Pop: the top
     // page moves right and fades; the page under it comes back from -push-offset and fades in.

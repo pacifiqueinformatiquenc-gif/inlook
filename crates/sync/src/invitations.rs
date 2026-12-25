@@ -501,7 +501,7 @@ impl Queue {
             let mails = build(&object)?;
             if mails.is_empty() {
                 return Err(Error::Rejected(
-                    "Hyperbox cannot write an answer to this invitation.".into(),
+                    "inlook cannot write an answer to this invitation.".into(),
                 ));
             }
             dropped = drop_held(&tx, account, earlier.as_deref(), now_ms)?;
@@ -510,7 +510,7 @@ impl Queue {
                 ids.push(insert_outbox(&tx, mail)?);
             }
             let text = object.to_ics().ok_or_else(|| {
-                Error::Rejected("Hyperbox cannot write an answer to this invitation.".into())
+                Error::Rejected("inlook cannot write an answer to this invitation.".into())
             })?;
             let replies: Vec<i64> = ids.iter().map(|i| i.0).collect();
             tx.execute(
@@ -535,7 +535,7 @@ impl Queue {
         now_ms: i64,
     ) -> Result<Vec<OutboxId>> {
         let text = copy.to_ics().ok_or_else(|| {
-            Error::Rejected("Hyperbox cannot write an answer to this invitation.".into())
+            Error::Rejected("inlook cannot write an answer to this invitation.".into())
         })?;
         let tx = self.conn.transaction().db()?;
         let earlier: Option<String> = tx

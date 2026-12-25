@@ -82,7 +82,7 @@ Item {
         root.copy = copy
         const text = entry?.theme ?? (entry?.kind === "desktop" ? DesktopTheme.themeText : "")
         const file = text ? JSON.parse(text) : {}
-        const base = entry ? entry.name : "Hyperbox"
+        const base = entry ? entry.name : "inlook"
         draft = {
             name: copy ? (entry && entry.kind === "custom" ? qsTr("%1 copy").arg(base) : qsTr("Untitled theme")) : (file.name ?? base),
             dark: seedFrom(file.dark ?? file.light),
@@ -205,7 +205,7 @@ Item {
             Layout.leftMargin: 18
             style: Theme.text.caption
             color: Theme.fgMuted
-            text: qsTr("Starts from %1").arg(root.entry?.name ?? "Hyperbox")
+            text: qsTr("Starts from %1").arg(root.entry?.name ?? "inlook")
         }
 
         // The guided page.
@@ -322,7 +322,7 @@ Item {
                             color: Theme.fg
                             text: root.madeVersion?.colors?.accent?.replace(/(\.\d\d)\d+/g, "$1") ?? ""
                             ToolTip.visible: hover.hovered
-                            ToolTip.text: qsTr("Hyperbox changes the lightness so text keeps AAA contrast.")
+                            ToolTip.text: qsTr("inlook changes the lightness so text keeps AAA contrast.")
                             HoverHandler { id: hover }
                         }
                     }
@@ -472,7 +472,7 @@ Item {
                     elide: Text.ElideRight
                     text: root.failVersions.length
                         ? qsTr("Below AAA in %1").arg(root.failVersions.map(v => v === "dark" ? qsTr("Dark") : qsTr("Light")).join(qsTr(" and ")))
-                        : root.fixedNote ? qsTr("Hyperbox fixed the colors") : qsTr("Every text color meets AAA (7:1)")
+                        : root.fixedNote ? qsTr("inlook fixed the colors") : qsTr("Every text color meets AAA (7:1)")
                 }
                 Button { visible: root.failVersions.length > 0; size: "sm"; text: qsTr("Fix colors"); onClicked: root.fix() }
             }
@@ -644,7 +644,7 @@ Item {
     Dialog {
         id: discardDialog
         title: qsTr("Discard the changes to %1?").arg(root.draft?.name ?? "")
-        body: qsTr("Hyperbox has not saved them. If you discard them, the theme stays as it was.")
+        body: qsTr("inlook has not saved them. If you discard them, the theme stays as it was.")
         confirmText: qsTr("Discard changes")
         cancelText: qsTr("Keep editing")
         danger: true

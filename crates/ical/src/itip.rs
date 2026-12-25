@@ -60,7 +60,7 @@ impl std::fmt::Display for ItipError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::NotCalendar => f.write_str("The invitation is not an iCalendar object."),
-            Self::Method(_) => f.write_str("Hyperbox cannot read this kind of invitation."),
+            Self::Method(_) => f.write_str("inlook cannot read this kind of invitation."),
         }
     }
 }

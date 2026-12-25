@@ -246,7 +246,7 @@ pub(super) async fn selection(
                     }
                     Ok(Import::Folder(file)) => {
                         selection.notices.push(format!(
-                            "Hyperbox attached {} as {}",
+                            "inlook attached {} as {}",
                             entry["name"].as_str().unwrap_or_default(),
                             file.name
                         ));

@@ -245,7 +245,7 @@ Rectangle {
             // The setup's Calendars step (artboard BookAppSetupCalendars).
             BookingGrid {
                 Layout.fillWidth: true
-                label: qsTr("How Hyperbox finds your free times")
+                label: qsTr("How inlook finds your free times")
                 form: [BookingCalendarsStep {
                     Layout.fillWidth: true
                     choices: change.choices

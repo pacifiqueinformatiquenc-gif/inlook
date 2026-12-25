@@ -75,7 +75,7 @@ impl HttpImageHost {
         }
         let http = builder
             .build(Arc::new(Limiter::new(BUDGET)), busy)
-            .map_err(|_| Error::Invalid("Hyperbox could not start the image upload.".into()))?;
+            .map_err(|_| Error::Invalid("inlook could not start the image upload.".into()))?;
         Ok(HttpImageHost {
             base: base.trim_end_matches('/').to_owned(),
             key: key.to_owned(),
@@ -104,11 +104,11 @@ impl HttpImageHost {
             .await
             .map_err(|e| match e {
                 Transport::Invalid(_) => {
-                    Error::Rejected("Hyperbox could not make the image upload.".into())
+                    Error::Rejected("inlook could not make the image upload.".into())
                 }
                 // The same bytes give the same image: an upload cut midway is safe to send again.
                 Transport::Offline(_) | Transport::Cut { .. } => {
-                    Error::Offline("Hyperbox could not reach the image host.".into())
+                    Error::Offline("inlook could not reach the image host.".into())
                 }
             })?;
         let status = answer.status;
@@ -126,7 +126,7 @@ impl HttpImageHost {
         }
         if answer.too_large || answer.cut {
             return Err(Error::Offline(
-                "Hyperbox could not read the image host's answer.".into(),
+                "inlook could not read the image host's answer.".into(),
             ));
         }
         match status {

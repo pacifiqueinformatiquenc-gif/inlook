@@ -255,7 +255,7 @@ async fn drain(
                     worker,
                     CalendarOutcome::Waiting {
                         request,
-                        message: "Hyperbox cannot send changes to this calendar yet. Your change is kept on this computer.".into(),
+                        message: "inlook cannot send changes to this calendar yet. Your change is kept on this computer.".into(),
                     },
                 );
             }
@@ -362,7 +362,7 @@ async fn write(
     };
     if meet && !capabilities.conferences.contains(&ConferenceKind::Meet) {
         return Err(Error::Rejected(
-            "Hyperbox cannot add a video meeting to an event in this calendar.".into(),
+            "inlook cannot add a video meeting to an event in this calendar.".into(),
         ));
     }
     let (writes, messages) = object::planned(

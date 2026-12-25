@@ -95,7 +95,7 @@ async fn each_hyperbox_box_allows_only_its_own_settings_and_tools() {
                 .0;
             assert!(refused.starts_with("No access"), "{refused}");
             assert!(refused.contains(other.label()), "names the box: {refused}");
-            assert!(refused.contains("Hyperbox group"), "{refused}");
+            assert!(refused.contains("inlook group"), "{refused}");
             let (tool, call) = tool_for(other);
             assert!(
                 hub.call(agent, tool, args(call)).await.is_err(),

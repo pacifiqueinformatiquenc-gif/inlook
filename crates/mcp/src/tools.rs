@@ -18,7 +18,7 @@ pub struct Tool {
 
 /// The message of every tool that would reach other people, until Hyperbox can ask for the
 /// person's approval.
-pub const NO_APPROVAL: &str = "Hyperbox cannot ask for your approval yet in this version, so \
+pub const NO_APPROVAL: &str = "inlook cannot ask for your approval yet in this version, so \
 nothing was sent. Nothing goes to other people from an agent yet: tell the person to do this in \
 Hyperbox.";
 
@@ -47,7 +47,7 @@ pub fn all() -> Vec<Tool> {
     vec![
         Tool {
             name: "hyperbox_status",
-            title: "Hyperbox status",
+            title: "inlook status",
             description: "The accounts you may use (their ids, names, addresses, sync state, \
                 identities and calendars), what you may do in each (`you_may`), the Hyperbox \
                 settings you may change (`hyperbox_may`), and the time now with the person's \

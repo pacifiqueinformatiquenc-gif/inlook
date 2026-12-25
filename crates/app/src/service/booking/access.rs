@@ -159,7 +159,7 @@ impl Access for Keyring {
                 .ok_or_else(|| Refusal::text("Booking needs the system keyring."))?;
             grants::forget(secrets.as_ref(), id, grant)
                 .await
-                .map_err(|_| Refusal::text("Hyperbox could not change your keyring."))
+                .map_err(|_| Refusal::text("inlook could not change your keyring."))
         })
     }
 
@@ -256,7 +256,7 @@ impl Keyring {
             .clone()
             .ok_or_else(|| Refusal::text("Booking needs the system keyring."))?;
         let load = || grants::load(secrets.as_ref(), id, kind, client);
-        let unread = |_| Refusal::text("Hyperbox could not read your keyring.");
+        let unread = |_| Refusal::text("inlook could not read your keyring.");
         if let Some(grant) = load().await.map_err(unread)? {
             return Ok(Some(grant));
         }

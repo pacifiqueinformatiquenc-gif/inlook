@@ -124,7 +124,7 @@ fn write(dir: &Path, system: &str, secs: u64, stack: Option<&Stack>) -> io::Resu
         now.strftime("%Y%m%d-%H%M%S%.3f")
     ));
     let report = format!(
-        "Hyperbox hang report\n\
+        "inlook hang report\n\
          time: {}\n\
          {system}\
          the window has not answered for {secs} s\n\
