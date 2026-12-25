@@ -1,3 +1,23 @@
+# inlook
+
+**inlook** est une version **française** de [Hyperbox](https://github.com/daedlock/hyperbox), client mail libre (GPL-3.0-or-later) en Rust et Qt 6. Fork non officiel : tout le crédit du logiciel revient à son auteur, daedlock.
+
+## Télécharger
+
+Dans l'onglet **Releases** de ce dépôt :
+
+- **Linux** x86_64 : `Inlook-<version>-linux-x86_64.AppImage` (à rendre exécutable, puis lancer)
+- **Windows** x86_64 : `Inlook-<version>-windows-x86_64-Setup.exe` (installation pour l'utilisateur, sans administrateur) ou `Inlook-<version>-windows-x86_64-Portable.zip`
+
+## Ce que ce fork change
+
+- **Interface en français** : pack de traduction Qt complet (`crates/app/i18n/hyperbox_fr.ts`, ~4 060 chaînes, chargé automatiquement en locale française ou avec `HYPERBOX_LANG=fr`). Surcharge possible sans compilation : `~/.inlook/translations/hyperbox_fr.qm`.
+- **Renommage inlook** : identité applicative `inlook.Inlook`, dossier de données `~/.inlook`, titres et textes.
+- **« Ignorer le calendrier »** : bouton disponible pendant la vérification CalDAV à l'ajout d'un compte (l'enregistrement se fait sans calendrier).
+- Licence inchangée : GPL-3.0-or-later. Source d'origine : https://github.com/daedlock/hyperbox
+
+---
+
 <p align="center">
   <img src="docs/images/banner-dark.png#gh-dark-mode-only" alt="hyperbox. Hyper fast email client for the modern human, written in Rust. Free and open source. For Linux, macOS and Windows. Under it, the Hyperbox window: the sidebar with three accounts, the Unified Inbox and an open thread." width="880">
 <img src="docs/images/banner-light.png#gh-light-mode-only" alt="hyperbox. Hyper fast email client for the modern human, written in Rust. Free and open source. For Linux, macOS and Windows. Under it, the Hyperbox window: the sidebar with three accounts, the Unified Inbox and an open thread." width="880">
